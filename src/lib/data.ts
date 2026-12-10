@@ -1,159 +1,381 @@
-export type Category = "backend" | "qa" | "sistemas" | "otros";
+/*
+ * Todo el contenido del sitio vive aquí. Cada afirmación sobre un proyecto se
+ * contrastó con el código y el README del repositorio correspondiente.
+ */
+
+export const siteUrl = "https://samuel-puerta.vercel.app";
+
+export const links = {
+  github: "https://github.com/SamuelPuerta",
+  linkedin: "https://www.linkedin.com/in/samuelpuerta-softwaredev/",
+  email: "puertasamuel04@gmail.com",
+};
+
+/* ───────────── Proyectos destacados (con página de detalle) ───────────── */
+
+export type Mode = "Individual" | "En equipo";
 
 export type Project = {
   slug: string;
   name: string;
-  status: "activo" | "estable" | "archivado";
-  category: Category;
-  detail: string;
+  short: string;
+  tagline: string;
+  kind: string;
+  mode: Mode;
+  modeNote?: string;
+  year: string;
+  status: string;
+  problem: string;
+  solution: string[];
+  contribution: string[];
+  decisions: string[];
   stack: string[];
-  href: string;
-  featured: boolean;
-  metric?: string;
-};
-
-export const categoryLabels: Record<Category, string> = {
-  backend: "backend & datos",
-  qa: "calidad & testing",
-  sistemas: "sistemas & concurrencia",
-  otros: "otros proyectos",
+  evidence: string[];
+  improvements: string[];
+  repo: string;
+  demo?: { href: string; label: string };
+  docs?: { href: string; label: string }[];
+  image?: { src: string; alt: string; caption: string; width: number; height: number };
 };
 
 export const projects: Project[] = [
   {
+    slug: "parlache-del-dia",
+    name: "Parlache del día",
+    short: "Parlache",
+    tagline:
+      "Juego web diario de palabras colombianas, construido sobre AWS sin servidores y definido con Terraform.",
+    kind: "Académico · Proyecto final de Cloud Computing (UdeA)",
+    mode: "Individual",
+    year: "2026",
+    status: "Desplegado en AWS",
+    problem:
+      "El curso pedía diseñar, desplegar y operar una aplicación completa en la nube. Elegí un juego diario de palabras de cinco letras del habla colombiana (el parlache es el argot de Medellín): un problema pequeño, pero con requisitos reales. Todos los jugadores deben ver la misma palabra cada día, debe haber ranking y rachas sin pedir cuentas, y la respuesta no puede poder leerse desde el navegador.",
+    solution: [
+      "Frontend estático en HTML, CSS y JavaScript sin build, servido desde un bucket S3 privado detrás de CloudFront. La API vive en el mismo dominio bajo /api.",
+      "API Gateway (HTTP API) con límites de tasa por ruta y cinco funciones Lambda en Python 3.12: palabra del día, intento, ranking, selector diario e importador de palabras.",
+      "Cinco tablas DynamoDB bajo demanda, con transacciones y TTL. Un EventBridge Scheduler elige la palabra a las 00:00 hora de Colombia y envía los fallos a una cola SQS.",
+      "Toda la infraestructura está descrita en Terraform, con un rol IAM por función, y un módulo de observabilidad con alarmas, dashboard y alertas por correo.",
+    ],
+    contribution: [
+      "Es un proyecto individual: el diseño de la arquitectura, el backend, el frontend, la infraestructura como código, las pruebas y la documentación técnica son míos.",
+    ],
+    decisions: [
+      "La palabra del día solo existe en el backend hasta que termina la partida; el navegador pinta los colores con lo que responde el servidor.",
+      "Jugadores anónimos con alias generado, sin cuentas ni datos personales.",
+      "Funciones Lambda que solo usan la biblioteca estándar y boto3, sin dependencias de terceros.",
+      "Política de seguridad de contenido (CSP) estricta y frontend sin librerías de terceros.",
+      "Modo de alto contraste y soporte de teclado físico, teclado en pantalla y lectores de pantalla.",
+    ],
+    stack: [
+      "Python 3.12",
+      "AWS Lambda",
+      "API Gateway",
+      "DynamoDB",
+      "EventBridge Scheduler",
+      "S3 + CloudFront",
+      "Terraform",
+      "CloudWatch",
+      "pytest + moto",
+      "k6",
+    ],
+    evidence: [
+      "Pruebas automatizadas del backend (incluido el almacén DynamoDB simulado con moto) y de la lógica del frontend.",
+      "Script de carga con k6 (rampa de 20 a 50 usuarios virtuales) incluido en el repositorio.",
+      "Documento técnico con las decisiones de diseño, diagrama de arquitectura y estimaciones de costo.",
+      "Cinco alarmas de CloudWatch, dashboard y alertas por correo definidos en Terraform.",
+    ],
+    improvements: [
+      "El despliegue se hace con scripts y Terraform manual; falta un pipeline de CI/CD que ejecute las pruebas y aplique los cambios.",
+      "El banco inicial tiene 216 palabras (cerca de siete meses de juego diario); el importador permite ampliarlo.",
+    ],
+    repo: "https://github.com/SamuelPuerta/parlache-del-dia",
+    demo: {
+      href: "https://d3n55jo239aice.cloudfront.net/",
+      label: "Jugar",
+    },
+    docs: [
+      {
+        href: "https://github.com/SamuelPuerta/parlache-del-dia/blob/main/docs/DOCUMENTO_TECNICO.md",
+        label: "Documento técnico",
+      },
+    ],
+    image: {
+      src: "/projects/parlache-arquitectura.webp",
+      alt: "Diagrama de arquitectura de Parlache del día en AWS: CloudFront, S3, API Gateway, funciones Lambda, DynamoDB, EventBridge Scheduler y CloudWatch.",
+      caption: "Arquitectura real del proyecto (docs/ del repositorio).",
+      width: 1800,
+      height: 1108,
+    },
+  },
+  {
     slug: "citasalud",
-    name: "CITASalud — Agendamiento Médico",
-    status: "activo",
-    category: "backend",
-    detail:
-      "Microservicio de agendamiento médico (CodeFactory UdeA). REST con autenticación JWT, migraciones versionadas con Flyway y documentación con Swagger/OpenAPI.",
-    stack: ["Java", "Spring Boot", "PostgreSQL", "Docker", "JWT", "Flyway"],
-    href: "https://github.com/SamuelPuerta/CITASalud-Agendamiento",
-    featured: true,
-    metric: "CI/CD · cobertura >80%",
+    name: "CITASalud — Agendamiento",
+    short: "CITASalud",
+    tagline:
+      "Microservicio de agendamiento de citas médicas con arquitectura hexagonal, autenticación JWT y pipeline de calidad.",
+    kind: "Académico · CodeFactory (UdeA)",
+    mode: "En equipo",
+    modeNote: "Varios integrantes en el historial del repositorio",
+    year: "2025–2026",
+    status: "Finalizado como proyecto académico",
+    problem:
+      "Un servicio de agendamiento médico debe permitir que los afiliados reserven citas sobre franjas de disponibilidad sin que se crucen. El proyecto cubre el registro y la autenticación de usuarios, la gestión de franjas y la reserva, modificación y cancelación de citas.",
+    solution: [
+      "Servicio Spring Boot 3 (Java 17) organizado con puertos y adaptadores: dominio y casos de uso separados de la web y la persistencia.",
+      "API REST con autenticación JWT y roles de usuario, documentada con OpenAPI/Swagger.",
+      "PostgreSQL con migraciones versionadas en Flyway; entorno local con Docker Compose y manifiestos de Kubernetes en el repositorio.",
+      "Pipeline en GitHub Actions: pruebas con cobertura JaCoCo, análisis en SonarCloud, construcción del JAR y de la imagen Docker.",
+    ],
+    contribution: [
+      "Según el historial de commits, aporté la base del proyecto y el esquema de datos con Flyway, la contenedorización con Docker, el pipeline de GitHub Actions con SonarCloud, las pruebas unitarias y el despliegue en Render con una base en Supabase.",
+      "El resto del código es trabajo del equipo; aquí lo presento como proyecto grupal.",
+    ],
+    decisions: [
+      "Dominio separado de la infraestructura mediante puertos de entrada y salida, lo que permite probar los servicios sin base de datos ni HTTP.",
+      "El esquema lo gestionan las migraciones de Flyway y Hibernate solo lo valida, no lo genera.",
+      "Análisis de calidad (SonarCloud) y actualización de dependencias integrados al flujo de trabajo del repositorio.",
+    ],
+    stack: [
+      "Java 17",
+      "Spring Boot",
+      "Spring Security + JWT",
+      "Spring Data JPA",
+      "PostgreSQL",
+      "Flyway",
+      "OpenAPI",
+      "JUnit 5 + Mockito",
+      "JaCoCo",
+      "Docker",
+      "GitHub Actions",
+      "SonarCloud",
+    ],
+    evidence: [
+      "Catorce clases de prueba: servicios, controladores y mapeadores.",
+      "Workflow de CI/CD público en el repositorio.",
+      "Esquema de base de datos versionado en las migraciones.",
+    ],
+    improvements: [
+      "El alcance implementado es agendamiento, autenticación y disponibilidad; las notificaciones y la mensajería asíncrona quedaron fuera de esta versión.",
+      "El README del repositorio describe más integraciones de las que el código implementa; hay que alinearlo con el estado real.",
+    ],
+    repo: "https://github.com/SamuelPuerta/CITASalud-Agendamiento",
   },
   {
-    slug: "transcription-service",
-    name: "Transcription Service",
-    status: "activo",
-    category: "backend",
-    detail:
-      "Servicio de transcripción en Python con análisis de código estático integrado vía SonarQube, mensajería por colas y persistencia en MongoDB. Tests unitarios y de integración con cobertura para Sonar.",
-    stack: ["Python", "FastAPI", "Docker", "SonarQube", "MongoDB", "pytest"],
-    href: "https://github.com/SamuelPuerta/Transcription-service",
-    featured: true,
+    slug: "cronos",
+    name: "Cronos",
+    short: "Cronos",
+    tagline:
+      "Cápsula del tiempo digital serverless: el mensaje se entrega solo si el dueño deja de hacer check-in.",
+    kind: "Académico · Laboratorio de Cloud Computing (UdeA)",
+    mode: "Individual",
+    year: "2026",
+    status: "Desplegado en AWS",
+    problem:
+      "Quería resolver un caso donde el sistema debe actuar por ausencia, no por una acción del usuario: un mensaje que llega a su destinatario únicamente si el dueño deja de confirmar actividad dentro de un intervalo (el patrón dead man's switch).",
+    solution: [
+      "API REST de siete endpoints sobre API Gateway para crear, listar, buscar, consultar, actualizar y eliminar cápsulas, y para registrar el check-in.",
+      "Ocho funciones Lambda en Python: siete para la API y una de automatización que se ejecuta cada 15 minutos con EventBridge.",
+      "Esa función consulta DynamoDB mediante un índice secundario por estado y fecha de revisión, marca las cápsulas vencidas como entregadas y envía el correo al destinatario con Amazon SES.",
+      "Frontend estático alojado en S3 y despliegue completo con Serverless Framework.",
+    ],
+    contribution: [
+      "Proyecto individual: diseño de la tabla y del índice, handlers, validaciones, automatización programada, frontend, pruebas y documentación técnica.",
+    ],
+    decisions: [
+      "La revisión programada consulta un índice secundario por estado y fecha en lugar de recorrer toda la tabla.",
+      "Validación de entrada separada en un módulo propio y respuestas HTTP homogéneas.",
+      "Si no hay remitente SES configurado, la función registra la notificación en lugar de fallar, lo que facilita probar en local.",
+    ],
+    stack: [
+      "Python",
+      "AWS Lambda",
+      "API Gateway",
+      "DynamoDB",
+      "EventBridge",
+      "Amazon SES",
+      "S3",
+      "Serverless Framework",
+      "pytest + moto",
+    ],
+    evidence: [
+      "Pruebas de la validación y de los handlers con DynamoDB simulado (moto).",
+      "Colección de Postman y documento técnico en el repositorio.",
+      "Demo del frontend publicada.",
+    ],
+    improvements: [
+      "La API no autentica a los usuarios ni verifica quién es el dueño de cada cápsula. Agregar un autorizador (por ejemplo Cognito) es el siguiente paso natural.",
+      "Hay una sola región y una sola tabla; no se contempló recuperación ante desastres.",
+    ],
+    repo: "https://github.com/SamuelPuerta/cronos",
+    demo: {
+      href: "https://cronos-frontend.s3.us-east-1.amazonaws.com/index.html",
+      label: "Ver demo",
+    },
+    docs: [
+      {
+        href: "https://github.com/SamuelPuerta/cronos/blob/main/docs/technical_document.md",
+        label: "Documento técnico",
+      },
+    ],
   },
   {
-    slug: "paycore-screenplay",
-    name: "Paycore ScreenPlay — E2E Suite",
-    status: "activo",
-    category: "qa",
-    detail:
-      "Suite de pruebas E2E para una plataforma de pagos embebidos, con Serenity BDD y el patrón Screenplay sobre Cucumber. Escenarios de autenticación, credenciales de API y ciclo de vida de transacciones.",
-    stack: ["Java", "Serenity BDD", "Cucumber", "Gradle"],
-    href: "https://github.com/SamuelPuerta/PaycoreScreenPlay",
-    featured: true,
-    metric: "14/14 escenarios",
+    slug: "triageflow",
+    name: "TriageFlow ML-Engine",
+    short: "TriageFlow",
+    tagline:
+      "Un modelo de clasificación servido como microservicio en un contenedor Docker, con validación de entrada y métricas agregadas.",
+    kind: "Académico · Laboratorio 4 de Cloud Computing (UdeA)",
+    mode: "Individual",
+    year: "2026",
+    status: "Finalizado como laboratorio",
+    problem:
+      "El laboratorio pedía llevar un modelo de aprendizaje automático a un contenedor reproducible. Lo planteé como un caso de urgencias: asignar un nivel de triaje (crítico, urgente o estable) a partir de signos vitales y exponer indicadores de saturación.",
+    solution: [
+      "Un RandomForest de scikit-learn se entrena con un script offline y se guarda como artefacto; el servicio lo carga una sola vez al arrancar.",
+      "API FastAPI con tres rutas: estado del servicio, ingesta de un paciente con inferencia, y un resumen de indicadores del servicio de urgencias.",
+      "Validación estricta de los rangos de cada signo vital con Pydantic y respuestas claras cuando el modelo no está disponible.",
+      "Imagen Docker multi-stage, con usuario sin privilegios y healthcheck.",
+    ],
+    contribution: [
+      "Proyecto individual: entrenamiento, API, contenedor, pruebas y documentación del laboratorio.",
+    ],
+    decisions: [
+      "Separar el entrenamiento del servicio: el contenedor solo sirve el modelo ya serializado.",
+      "Definir el orden de las variables como contrato explícito entre el entrenamiento y la API.",
+      "Limitar el tamaño del buffer de eventos en memoria para que el servicio no crezca sin control.",
+    ],
+    stack: ["Python", "FastAPI", "Pydantic", "scikit-learn", "Docker multi-stage", "pytest"],
+    evidence: [
+      "Pruebas de los endpoints con el cliente de pruebas de FastAPI.",
+      "Documentación OpenAPI generada por el propio servicio y capturas del flujo de build y publicación de la imagen en la carpeta docs.",
+    ],
+    improvements: [
+      "Los datos de entrenamiento son simulados y las etiquetas salen de reglas clínicas simplificadas con ruido: demuestra el despliegue del modelo, no su validez clínica.",
+      "Los indicadores se guardan en memoria y se pierden al reiniciar; en un caso real irían a una base de datos.",
+    ],
+    repo: "https://github.com/SamuelPuerta/triageflow-ml-service",
   },
   {
-    slug: "concurrency-webserver",
-    name: "Concurrency Web Server",
-    status: "estable",
-    category: "sistemas",
-    detail:
-      "Servidor web concurrente en C que compara las políticas de scheduling FIFO vs. SFF (shortest-file-first). Aplica pruebas estadísticas sobre latencia y throughput.",
-    stack: ["C", "Python", "pandas", "scipy", "Bash"],
-    href: "https://github.com/SamuelPuerta/concurrency-webserver",
-    featured: true,
-  },
-  {
-    slug: "saber-pro",
-    name: "Modelos IA — Saber Pro Colombia",
-    status: "estable",
-    category: "backend",
-    detail:
-      "Predicción del rendimiento académico en las pruebas Saber Pro del ICFES. Pipeline completo de EDA, feature engineering, optimización con Optuna y pseudo-etiquetado para datos semi-supervisados.",
-    stack: ["Python", "XGBoost", "pandas", "scikit-learn", "Optuna"],
-    href: "https://github.com/SamuelPuerta/ModelosIASaberProColombia",
-    featured: true,
-  },
-  {
-    slug: "screenplay-bank",
-    name: "Screenplay Automation Bank",
-    status: "estable",
-    category: "qa",
-    detail:
-      "Automatización E2E del simulador bancario XYZ Bank con patrón Screenplay. Escenarios de gestión de clientes, apertura de cuentas y un flujo bancario completo de extremo a extremo.",
-    stack: ["Java", "Serenity BDD", "Cucumber", "Selenium"],
-    href: "https://github.com/SamuelPuerta/ScreenplayAutomationBank",
-    featured: false,
-    metric: "28/28 escenarios",
-  },
-  {
-    slug: "sysmonitor",
-    name: "System Operative Monitor",
-    status: "estable",
-    category: "sistemas",
-    detail:
-      "Suite de monitoreo de sistema Linux en tiempo real, en Bash. Registra métricas de CPU, RAM, disco y red en segundo plano, emite alertas automáticas y genera reportes resumidos.",
-    stack: ["Bash", "Linux", "Cron"],
-    href: "https://github.com/SamuelPuerta/System-Operative-Monitor-Bash",
-    featured: false,
-  },
-  {
-    slug: "synchronization-mechanisms",
-    name: "Synchronization Mechanisms",
-    status: "estable",
-    category: "sistemas",
-    detail:
-      "Tres problemas clásicos de sincronización — cola thread-safe, productor-consumidor y los filósofos comensales — implementados en C y Go, con prueba de ausencia de deadlock.",
-    stack: ["C", "Go", "pthreads", "sync"],
-    href: "https://github.com/SamuelPuerta/Synchronization-Mechanisms-SO",
-    featured: false,
-  },
-  {
-    slug: "matrix-multiplication",
-    name: "Matrix Multiplication",
-    status: "archivado",
-    category: "sistemas",
-    detail:
-      "Multiplicación de matrices en versión secuencial y paralela por procesos, implementada en C y Go, con generador de matrices de prueba y benchmark automatizado.",
-    stack: ["C", "Go", "Python", "Bash"],
-    href: "https://github.com/SamuelPuerta/matrix-multiplication-processes",
-    featured: false,
-  },
-  {
-    slug: "cctv-sockets",
-    name: "CCTV Sockets TCP/UDP",
-    status: "archivado",
-    category: "otros",
-    detail:
-      "Proyecto de la asignatura de comunicaciones: sistema CCTV construido con sockets TCP y UDP para transmisión de video y datos a bajo nivel.",
-    stack: ["Python", "Sockets", "TCP/UDP"],
-    href: "https://github.com/SamuelPuerta/CCTV-SOCKETS-TCP-UDP",
-    featured: false,
+    slug: "kryptoloto",
+    name: "KryptoLoto",
+    short: "KryptoLoto",
+    tagline:
+      "DApp de lotería sobre Ethereum (Sepolia): boletos como NFT, pagos en un token propio y sorteo ejecutado por el administrador.",
+    kind: "Académico · Proyecto final del curso de Blockchain (UdeA)",
+    mode: "En equipo",
+    modeNote: "Dos autores en el historial; la mayoría de los commits son míos",
+    year: "2026",
+    status: "Funciona en la red de pruebas Sepolia",
+    problem:
+      "El proyecto del curso pedía un caso de uso completo de contratos inteligentes. Construimos una lotería en la que se compran tokens con ETH de prueba, se usan para adquirir boletos y un sorteo entrega el premio acumulado al titular del boleto ganador.",
+    solution: [
+      "Tres contratos en Solidity con OpenZeppelin: un token ERC-20, un ERC-721 para los boletos y el contrato de la lotería.",
+      "El contrato de la lotería usa Ownable, ReentrancyGuard y Pausable; el sorteo no puede ejecutarse dos veces.",
+      "Frontend con Vite y ethers.js que conecta con MetaMask en Sepolia.",
+      "Mejoras funcionales documentadas en el repositorio, como pausar y reanudar las ventas.",
+    ],
+    contribution: [
+      "Proyecto en equipo. Según el historial del repositorio, la mayor parte de los commits son míos (contratos, mejoras funcionales, frontend y documentación) y un compañero aportó el resto.",
+    ],
+    decisions: [
+      "Pausar solo la compra de boletos, para que el administrador pueda cerrar la ronda aun con las ventas detenidas.",
+      "Un NFT por boleto, de modo que el premio sigue al titular actual del boleto y no al comprador original.",
+      "Uso de las implementaciones estándar de OpenZeppelin en lugar de contratos propios para los estándares ERC-20 y ERC-721.",
+    ],
+    stack: ["Solidity", "OpenZeppelin 5", "Ethereum Sepolia", "Vite", "ethers.js", "MetaMask"],
+    evidence: [
+      "Código de los tres contratos y documento de mejoras con el razonamiento de cada decisión.",
+      "Capturas de despliegue e interacción con los contratos en la carpeta de documentación.",
+    ],
+    improvements: [
+      "El sorteo usa valores del bloque como fuente de azar, que no es segura; el propio código lo marca como solo académico. Una versión real usaría un oráculo como Chainlink VRF.",
+      "No hay una suite de pruebas automatizadas de los contratos; la verificación fue manual.",
+    ],
+    repo: "https://github.com/SamuelPuerta/KryptoLoto-Blockchain",
   },
 ];
 
-export type SkillGroup = {
-  label: string;
-  items: string[];
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
+
+/* ───────────── Otros proyectos (sin página de detalle) ───────────── */
+
+export type OtherProject = {
+  name: string;
+  line: string;
+  href: string;
+  area: string;
+  mode: Mode;
 };
 
-export const skillGroups: SkillGroup[] = [
-  { label: "Backend", items: ["Java", "Spring Boot", "REST", "Maven", "JWT"] },
-  { label: "Testing & QA", items: ["JUnit 5", "Mockito", "Cucumber", "Serenity BDD", "Selenium"] },
-  { label: "DevOps & Quality", items: ["Docker", "GitHub Actions", "CI/CD", "SonarQube", "SonarCloud", "Snyk"] },
-  { label: "Data / ML", items: ["Python", "pandas", "scikit-learn", "XGBoost", "Optuna"] },
-  { label: "Systems", items: ["C", "Go", "Linux", "pthreads", "sockets"] },
-  { label: "Databases", items: ["PostgreSQL", "MySQL", "MongoDB", "SQL", "Flyway"] },
+export const otherProjects: OtherProject[] = [
+  {
+    name: "Detección de fraude financiero",
+    line: "Comparación de regresión logística, KNN, Random Forest, MLP y SVM sobre un dataset sintético con ~1,3 % de fraudes, con validación cruzada estratificada y PR-AUC como métrica principal.",
+    href: "https://github.com/SamuelPuerta/FinancialTransactions-FraudDetection-Model",
+    area: "Datos y ML · Modelos y Simulación II",
+    mode: "En equipo",
+  },
+  {
+    name: "Programación lineal: Gran M y simplex revisado",
+    line: "Aplicación en Streamlit que resuelve problemas de programación lineal y muestra cada iteración. Los dos métodos están implementados por el equipo con fracciones exactas.",
+    href: "https://github.com/SamuelPuerta/Programacion-Lineal-Optimizacion",
+    area: "Algoritmos · Optimización",
+    mode: "En equipo",
+  },
+  {
+    name: "Modelos de IA para Saber Pro",
+    line: "Predicción del rendimiento en las pruebas Saber Pro: limpieza de datos, ingeniería de variables, optimización de hiperparámetros con Optuna y pseudo-etiquetado.",
+    href: "https://github.com/SamuelPuerta/ModelosIASaberProColombia",
+    area: "Datos y ML",
+    mode: "Individual",
+  },
+  {
+    name: "Transcription Service",
+    line: "Servicio en FastAPI con consumidores de colas de Azure Service Bus y persistencia en MongoDB. Mi parte fue configurar el análisis con SonarCloud y corregir los issues de calidad que reportó.",
+    href: "https://github.com/SamuelPuerta/Transcription-service",
+    area: "Backend · Calidad",
+    mode: "En equipo",
+  },
+  {
+    name: "Pruebas E2E con Screenplay (Paycore)",
+    line: "Suite de automatización con Serenity BDD y Cucumber y el patrón Screenplay sobre una plataforma de pagos. Hay una segunda suite sobre un simulador bancario, hecha con compañeros.",
+    href: "https://github.com/SamuelPuerta/PaycoreScreenPlay",
+    area: "Calidad y automatización",
+    mode: "Individual",
+  },
+  {
+    name: "Servidor web concurrente en C",
+    line: "Servidor con sockets que compara experimentalmente las políticas de planificación FIFO y SFF sobre latencia y rendimiento.",
+    href: "https://github.com/SamuelPuerta/concurrency-webserver",
+    area: "Sistemas operativos",
+    mode: "Individual",
+  },
+  {
+    name: "Mecanismos de sincronización",
+    line: "Cola segura entre hilos, productor-consumidor y filósofos comensales, implementados en C y Go.",
+    href: "https://github.com/SamuelPuerta/Synchronization-Mechanisms-SO",
+    area: "Sistemas operativos",
+    mode: "Individual",
+  },
+  {
+    name: "Monitor del sistema en Bash",
+    line: "Scripts que registran métricas en segundo plano, generan reportes y emiten alertas al superar umbrales.",
+    href: "https://github.com/SamuelPuerta/System-Operative-Monitor-Bash",
+    area: "Sistemas operativos · Linux",
+    mode: "Individual",
+  },
 ];
+
+/* ───────────── Experiencia ───────────── */
 
 export type ExperienceItem = {
   role: string;
   org: string;
   period: string;
-  current?: boolean;
+  detail?: string;
 };
 
 export const experience: ExperienceItem[] = [
@@ -161,54 +383,41 @@ export const experience: ExperienceItem[] = [
     role: "Auxiliar de Programación",
     org: "SIU — Universidad de Antioquia",
     period: "jul. 2025 — actualidad",
-    current: true,
+    detail: "Apoyo al desarrollo de software en el equipo del SIU.",
   },
   {
-    role: "Desarrollador Backend (Freelance)",
-    org: "CENTIR del Sur",
-    period: "ene. 2026 — jun. 2026 · 6 meses",
-  },
-  {
-    role: "Técnico de Sistemas / Soporte IT",
-    org: "Freelance / Independiente",
+    role: "Técnico de sistemas (independiente)",
+    org: "Trabajo por cuenta propia",
     period: "2020 — 2024",
   },
 ];
 
-export type AppliedProject = {
-  org: string;
-  title: string;
-  period: string;
-  duration: string;
-  summary: string;
-  points: string[];
-  stack: string[];
+export const appliedProject = {
+  title: "Módulo de agendamiento médico y asistente por WhatsApp",
+  org: "CENTIR del Sur (IPS)",
+  period: "Semestre 2026-1 · aproximadamente seis meses",
+  nature:
+    "Proyecto aplicado a una organización real, realizado durante la carrera. No fue un cargo ni un empleo, y es distinto de CITASalud, que es un proyecto académico.",
+  summary:
+    "Formó parte de la renovación tecnológica de la IPS. El problema se identificó en reuniones con el cliente, y el módulo incluyó un asistente virtual para descongestionar el canal de comunicación con los pacientes.",
+  points: [
+    "Desarrollé el backend del módulo de agendamiento y un panel para que el personal gestione las citas internamente.",
+    "Construí con n8n un flujo de asistente virtual por WhatsApp para descongestionar ese canal, con una máquina de estados para la conversación y sesiones en Redis.",
+    "El flujo evolucionó por versiones, de la 3.8 a la 5.0.",
+  ],
+  stack: ["n8n", "WhatsApp", "Redis", "Backend", "Panel de administración"],
+  note: "El código del backend y de los flujos no está en mis repositorios públicos.",
 };
 
-export const appliedProject: AppliedProject = {
-  org: "CENTIR del Sur",
-  title: "Agendamiento médico y automatización por WhatsApp",
-  period: "semestre 2026-1",
-  duration: "proyecto aplicado universitario · pago · ~6 meses",
-  summary:
-    "Proyecto aplicado a una organización real como parte de la formación en Ingeniería de Sistemas (UdeA). Desarrollo bajo modalidad freelance con reuniones directas con el cliente, levantamiento de requisitos y entregas iterativas.",
-  points: [
-    "Módulo de gestión y agendamiento de citas médicas",
-    "Desarrollo del backend e integración con código existente",
-    "Panel administrativo para la gestión de citas",
-    "Automatización de confirmación y cancelación de citas vía WhatsApp mediante n8n",
-    "Reuniones semanales con el cliente para validación y ajustes",
-    "Entrega en producción y capacitación al equipo",
-  ],
-  stack: ["Backend", "n8n", "WhatsApp API", "Panel admin"],
-};
+/* ───────────── Formación ───────────── */
 
 export const education: ExperienceItem[] = [
   {
-    role: "Ingeniería de Sistemas (9° semestre)",
+    role: "Ingeniería de Sistemas",
     org: "Universidad de Antioquia",
-    period: "2022 — actualidad",
-    current: true,
+    period: "2022 — en etapa final",
+    detail:
+      "Cursos de sistemas operativos, redes y comunicaciones, calidad de software, cloud computing, optimización, blockchain y machine learning.",
   },
   {
     role: "Técnico en Sistemas de Información",
@@ -222,10 +431,75 @@ export const education: ExperienceItem[] = [
   },
 ];
 
-export const links = {
-  github: "https://github.com/SamuelPuerta",
-  linkedin: "https://www.linkedin.com/in/samuelpuerta-softwaredev/",
-  portfolio: "https://samuel-puerta.vercel.app/",
-  email: "puertasamuel04@gmail.com",
-  cv: "/cv.pdf",
-};
+/* ───────────── Habilidades por área, con evidencia ───────────── */
+
+export type Skill = { name: string; usedIn: string[]; note?: string };
+export type SkillArea = { area: string; description: string; skills: Skill[] };
+
+export const skillAreas: SkillArea[] = [
+  {
+    area: "Desarrollo de software",
+    description: "Lenguajes con los que he construido proyectos completos.",
+    skills: [
+      { name: "Java", usedIn: ["CITASalud", "Pruebas Screenplay"] },
+      { name: "Python", usedIn: ["Parlache", "Cronos", "TriageFlow", "Saber Pro"] },
+      { name: "C", usedIn: ["Servidor web concurrente", "Sincronización"], note: "académico" },
+      { name: "Go", usedIn: ["Sincronización"], note: "académico, nivel introductorio" },
+      { name: "Bash", usedIn: ["Monitor del sistema"] },
+    ],
+  },
+  {
+    area: "Backend y APIs",
+    description: "Servicios, contratos de API, autenticación y organización del código.",
+    skills: [
+      { name: "Spring Boot", usedIn: ["CITASalud"] },
+      { name: "FastAPI", usedIn: ["TriageFlow", "Transcription Service"] },
+      { name: "REST y OpenAPI", usedIn: ["CITASalud", "TriageFlow", "Cronos"] },
+      { name: "JWT y roles", usedIn: ["CITASalud"] },
+      { name: "Arquitectura hexagonal", usedIn: ["CITASalud"] },
+    ],
+  },
+  {
+    area: "Bases de datos",
+    description: "Modelado y persistencia en motores relacionales y NoSQL.",
+    skills: [
+      { name: "PostgreSQL y Flyway", usedIn: ["CITASalud"] },
+      { name: "DynamoDB", usedIn: ["Parlache", "Cronos"] },
+      { name: "MongoDB", usedIn: ["Transcription Service"], note: "uso parcial" },
+      { name: "Redis", usedIn: ["Asistente de WhatsApp (CENTIR)"] },
+    ],
+  },
+  {
+    area: "Automatización e integración",
+    description: "Conectar servicios y automatizar procesos repetitivos.",
+    skills: [
+      { name: "n8n y WhatsApp", usedIn: ["Asistente de WhatsApp (CENTIR)"] },
+      { name: "EventBridge y SES", usedIn: ["Cronos", "Parlache"] },
+      { name: "Colas de mensajes (Azure Service Bus)", usedIn: ["Transcription Service"], note: "uso parcial" },
+      { name: "GitHub Actions", usedIn: ["CITASalud", "Transcription Service"] },
+    ],
+  },
+  {
+    area: "Datos y machine learning",
+    description: "Preparación de datos, modelos supervisados y su despliegue.",
+    skills: [
+      { name: "pandas y scikit-learn", usedIn: ["Fraude financiero", "Saber Pro", "TriageFlow"] },
+      { name: "XGBoost y Optuna", usedIn: ["Saber Pro"] },
+      { name: "Validación para clases desbalanceadas", usedIn: ["Fraude financiero"] },
+      { name: "Modelo como servicio", usedIn: ["TriageFlow"] },
+    ],
+  },
+  {
+    area: "Infraestructura y calidad",
+    description: "Despliegue, contenedores, infraestructura como código y pruebas.",
+    skills: [
+      { name: "AWS serverless", usedIn: ["Parlache", "Cronos"] },
+      { name: "Terraform", usedIn: ["Parlache"] },
+      { name: "Docker", usedIn: ["CITASalud", "TriageFlow"] },
+      { name: "JUnit, Mockito y pytest", usedIn: ["CITASalud", "Cronos", "Parlache"] },
+      { name: "Serenity BDD y Cucumber", usedIn: ["Pruebas Screenplay"] },
+      { name: "SonarCloud", usedIn: ["CITASalud", "Transcription Service"] },
+      { name: "Pruebas de carga con k6", usedIn: ["Parlache"] },
+    ],
+  },
+];

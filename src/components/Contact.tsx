@@ -1,71 +1,61 @@
-import { Mail, GitBranch, Link2, FileText } from "lucide-react";
-import { SectionHeader, Prompt } from "./SectionHeader";
+import { GitBranch, Link2, Mail } from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
 import { links } from "@/lib/data";
-import { MountainSkyline } from "./Decorative";
-import { Reveal } from "./Reveal";
+
+const items = [
+  {
+    href: `mailto:${links.email}`,
+    label: "Correo",
+    value: links.email,
+    Icon: Mail,
+    external: false,
+  },
+  {
+    href: links.linkedin,
+    label: "LinkedIn",
+    value: "samuelpuerta-softwaredev",
+    Icon: Link2,
+    external: true,
+  },
+  {
+    href: links.github,
+    label: "GitHub",
+    value: "SamuelPuerta",
+    Icon: GitBranch,
+    external: true,
+  },
+];
 
 export function Contact() {
   return (
     <section
       id="contacto"
-      className="relative overflow-hidden bg-surface/30 px-6 py-20 sm:px-10 lg:px-16"
+      aria-labelledby="contacto-titulo"
+      className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8"
     >
-      <SectionHeader
-        index="07"
-        path="~/contact"
-        caption="Hablemos — respondo rápido."
+      <SectionHeading
+        index="06"
+        id="contacto-titulo"
+        title="Contacto"
+        intro="Si quieres conversar sobre un proyecto, una colaboración o algo de lo que ves aquí, escríbeme. El correo es el canal más directo."
       />
-      <Reveal>
-        <Prompt>echo $CONTACTO</Prompt>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary">
-          Si tienes una oportunidad de prácticas, un proyecto interesante o una
-          idea — escríbeme.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3 text-sm">
-          <a
-            href={`mailto:${links.email}`}
-            className="flex items-center gap-2 border border-accent-green px-5 py-3 text-accent-green hover:bg-accent-green hover:text-base transition-colors"
-            aria-label={`Enviar correo a ${links.email}`}
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            {links.email}
-          </a>
-          <a
-            href={links.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 border border-border px-5 py-3 text-primary hover:border-accent-purple hover:text-accent-purple transition-colors"
-          >
-            <Link2 className="h-4 w-4" aria-hidden="true" />
-            linkedin/in/samuelpuerta-softwaredev
-          </a>
-          <a
-            href={links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 border border-border px-5 py-3 text-primary hover:border-accent-purple hover:text-accent-purple transition-colors"
-          >
-            <GitBranch className="h-4 w-4" aria-hidden="true" />
-            github/SamuelPuerta
-          </a>
-          <a
-            href={links.cv}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 border border-accent-purple px-5 py-3 text-accent-purple hover:bg-accent-purple hover:text-base transition-colors"
-          >
-            <FileText className="h-4 w-4" aria-hidden="true" />
-            descargar cv ↓
-          </a>
-        </div>
-      </Reveal>
-
-      <footer className="relative z-10 mt-24 flex flex-col gap-1 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>Medellín, Colombia · exit 0</p>
-        <p>© {new Date().getFullYear()} Samuel Puerta Patiño</p>
-      </footer>
-
-      <MountainSkyline className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-70 sm:h-36" />
+      <ul className="grid gap-4 sm:grid-cols-3">
+        {items.map(({ href, label, value, Icon, external }) => (
+          <li key={label}>
+            <a
+              href={href}
+              {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+              className="group flex h-full flex-col gap-2 border border-line bg-surface p-5 transition-colors hover:border-accent"
+            >
+              <Icon className="h-5 w-5 text-accent" aria-hidden="true" />
+              <span className="font-mono text-xs text-subtle">{label}</span>
+              <span className="break-all text-fg transition-colors group-hover:text-accent">
+                {value}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

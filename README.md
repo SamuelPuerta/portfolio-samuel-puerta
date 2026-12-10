@@ -1,77 +1,58 @@
 # Samuel Puerta Patiño — Portafolio
 
-Sitio de portafolio construido con Next.js (App Router) + TypeScript + Tailwind CSS,
-pensado para desplegarse en Vercel con el flujo del Laboratorio 1 de Cloud Computing (UdeA).
+Sitio personal construido con Next.js (App Router), TypeScript y Tailwind CSS 4.
+Se despliega en Vercel.
 
-Perfil de Desarrollador Backend & QA — Auxiliar de Programación en la SIU–UdeA.
+## Contenido
+
+Todo el contenido (proyectos, experiencia, habilidades, formación) está en
+`src/lib/data.ts`. Cada afirmación sobre un proyecto debe poder comprobarse en su
+repositorio: antes de agregar o cambiar un texto, revisa el código y el README
+del proyecto, y distingue siempre entre experiencia laboral, proyecto aplicado,
+proyecto académico y práctica personal.
+
+Para agregar un proyecto destacado, añade un objeto a `projects`; la página
+`/proyectos/<slug>` se genera sola. Los proyectos menores van en `otherProjects`.
 
 ## Estructura
 
 ```
 src/
   app/
-    layout.tsx      # fuentes (self-hosted vía @fontsource) y metadata
-    page.tsx         # ensambla las secciones
-    globals.css      # tokens de color/tipografía (tema "terminal")
-  components/         # Sidebar, Hero, About, Experience, AppliedProject, Projects, StackBars, Education, Contact
-  lib/
-    data.ts           # contenido editable: proyectos, stack, experiencia, educación, proyecto aplicado
+    layout.tsx            metadatos, script anti-parpadeo del tema, cabecera y pie
+    page.tsx              ensambla las secciones de la portada
+    proyectos/[slug]/     página de detalle de cada proyecto destacado
+    globals.css           tokens de diseño (tema oscuro y claro)
+    opengraph-image.tsx   imagen para compartir en redes
+    sitemap.ts, robots.ts
+  components/             Header, Hero, About, Experience, Projects, Skills, ...
+  lib/data.ts             contenido editable
+public/
+  profile.jpeg
+  projects/               imágenes reales de los proyectos (diagramas, capturas)
 ```
 
-Para actualizar contenido (agregar un proyecto, cambiar el stack, etc.) solo edita
-`src/lib/data.ts` — los componentes se re-renderizan automáticamente.
+## Temas oscuro y claro
 
-## Foto de perfil
+Los colores son variables CSS definidas en `globals.css` y activadas con
+`data-theme` en `<html>`. El tema oscuro es el predeterminado, también en la
+primera visita (no se consulta la preferencia del sistema operativo). La elección
+manual se guarda en `localStorage` y un script en `<head>` la aplica antes del
+primer pintado para evitar el parpadeo.
 
-El sitio busca automáticamente `public/profile.jpeg`. Mientras no exista, se
-muestra un placeholder acorde a la estética (verde/morado sobre negro), tanto
-en el hero como en la miniatura del sidebar — no hace falta tocar código.
-
-1. Copia tu foto (idealmente cuadrada, 800×800px o más) a `public/profile.jpeg`.
-2. Recarga la página — la foto reemplaza el placeholder automáticamente.
-
-## CV descargable
-
-El botón «descargar cv ↓» apunta a `public/cv.pdf`. Coloca tu CV en esa ruta
-para que el enlace funcione (el archivo no está versionado por convención).
-
-## Desarrollo local
+## Desarrollo
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Abre http://localhost:3000
+No hay suite de pruebas automatizadas; la validación se hace con `build`, `lint`
+y la revisión manual descrita en el informe de la renovación.
 
-## Despliegue en Vercel (según el laboratorio)
+## Despliegue
 
-### Opción 1 — Repositorio existente
-
-1. Sube este proyecto a un repo en tu GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "init: portfolio"
-   git branch -M main
-   git remote add origin https://github.com/SamuelPuerta/<nombre-del-repo>.git
-   git push -u origin main
-   ```
-2. En Vercel → **New Project** → importa el repo.
-3. Framework detectado automáticamente: **Next.js**.
-4. **Deploy**. Obtendrás una URL `https://<app>.vercel.app`.
-
-### Validación
-
-- La URL pública abre el home.
-- Un nuevo commit en `main` dispara un redeploy automático.
-- (Opcional) Conecta un dominio propio en Vercel → Project → Settings → Domains.
-
-## Notas de diseño
-
-El sitio usa una identidad visual de "ventana de terminal / monitor de sistema",
-en referencia directa al proyecto real `System-Operative-Monitor-Bash`: cada
-sección es un panel con barra de título (estilo tmux/iTerm), el stack técnico
-se muestra como barras de un monitor de recursos, y los proyectos se listan
-como procesos en ejecución (`ps aux`). Colores y contenido están en
-`src/app/globals.css` y `src/lib/data.ts` respectivamente.
+Importa el repositorio en Vercel (framework detectado: Next.js). Cada push a
+`main` dispara un nuevo despliegue.

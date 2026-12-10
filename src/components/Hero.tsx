@@ -1,101 +1,72 @@
-import { MatrixRain } from "./MatrixRain";
-import { PhotoFrame } from "./PhotoFrame";
+import Image from "next/image";
+import { ArrowRight, GitBranch } from "lucide-react";
 import { links } from "@/lib/data";
-
-const stats: [string, string][] = [
-  ["role", "Software Developer · Backend"],
-  ["degree", "Ingeniería de Sistemas — 9° sem. · UdeA"],
-  ["work", "Auxiliar de Programación · SIU-UdeA"],
-  ["locale", "es_CO — Medellín, Colombia"],
-];
 
 export function Hero() {
   return (
-    <div
-      id="top"
-      className="relative overflow-hidden border-b border-border px-6 pb-14 pt-14 sm:px-10 lg:px-16 lg:pb-16 lg:pt-16"
+    <section
+      aria-labelledby="titulo"
+      className="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24"
     >
-      <div className="pointer-events-none absolute inset-0">
-        <MatrixRain />
-      </div>
-
-      <div className="relative flex flex-col gap-10 lg:grid lg:grid-cols-[280px_1fr] lg:items-center lg:gap-14">
-        <PhotoFrame size="lg" className="order-1 mx-auto lg:mx-0" />
-
-        <div className="order-2 min-w-0">
-          <p className="boot-line text-sm text-accent-green [animation-delay:0ms]">
-            <span className="text-muted">$</span> whoami
+      <div className="grid gap-12 lg:grid-cols-[1fr_260px] lg:items-end lg:gap-16">
+        <div>
+          <p className="font-mono text-sm text-accent">
+            Samuel Puerta Patiño · Medellín, Colombia
           </p>
-
           <h1
-            className="boot-line glow-green mt-3 text-4xl font-medium leading-tight text-primary sm:text-5xl"
-            style={{ animationDelay: "90ms" }}
+            id="titulo"
+            className="mt-6 font-serif text-4xl leading-[1.1] tracking-tight text-fg sm:text-6xl"
           >
-            Samuel Puerta
+            Diseño y construyo software, con énfasis en backend.
           </h1>
-
-          <p
-            className="boot-line mt-3 text-xl text-accent-green sm:text-2xl"
-            style={{ animationDelay: "180ms" }}
-          >
-            Software Developer · Backend
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+            Estudio Ingeniería de Sistemas en la Universidad de Antioquia, ya en
+            la etapa final, y trabajo como auxiliar de programación en el SIU.
+            Me gusta entender bien un problema antes de escribir código:
+            modelar los datos, definir la API, automatizar lo repetitivo y dejar
+            el sistema probado y fácil de desplegar. Lo he aplicado en
+            servicios backend, arquitecturas serverless en AWS, automatización
+            con n8n y modelos de machine learning servidos como API.
           </p>
-
-          <p
-            className="boot-line mt-2 text-sm text-muted"
-            style={{ animationDelay: "260ms" }}
-          >
-            Estudiante de Ingeniería de Sistemas — UdeA · 9.º semestre
-          </p>
-
-          <dl className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-            {stats.map(([key, value], i) => (
-              <div
-                key={key}
-                className="boot-line flex flex-wrap gap-x-3 text-[15px]"
-                style={{ animationDelay: `${(i + 3) * 80}ms` }}
-              >
-                <dt className="w-16 shrink-0 text-accent-purple">{key}:</dt>
-                <dd className="text-muted">{value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <p
-            className="boot-line mt-6 max-w-xl text-base leading-relaxed text-primary sm:text-lg"
-            style={{ animationDelay: "620ms" }}
-          >
-            Desarrollo software backend con Java/Spring Boot y Python, con
-            experiencia práctica en automatización, testing y desarrollo de APIs.
-          </p>
-
-          <div
-            className="boot-line mt-7 flex flex-wrap gap-3 text-sm"
-            style={{ animationDelay: "760ms" }}
-          >
+          <div className="mt-9 flex flex-wrap gap-3 text-sm">
             <a
               href="#proyectos"
-              className="border border-accent-green px-5 py-2.5 text-accent-green hover:bg-accent-green hover:text-base transition-colors"
+              className="inline-flex items-center gap-2 bg-accent px-5 py-2.5 font-medium text-accent-fg transition-opacity hover:opacity-90"
             >
-              ver proyectos
-            </a>
-            <a
-              href="#contacto"
-              className="border border-accent-purple px-5 py-2.5 text-accent-purple hover:bg-accent-purple hover:text-base transition-colors"
-            >
-              contactarme
+              Ver proyectos
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={links.github}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 border border-border px-5 py-2.5 text-primary hover:border-accent-green hover:text-accent-green transition-colors"
+              className="inline-flex items-center gap-2 border border-subtle px-5 py-2.5 text-fg transition-colors hover:border-accent hover:text-accent"
             >
-              github
+              <GitBranch className="h-4 w-4" aria-hidden="true" />
+              GitHub
+            </a>
+            <a
+              href="#contacto"
+              className="inline-flex items-center border border-subtle px-5 py-2.5 text-fg transition-colors hover:border-accent hover:text-accent"
+            >
+              Contacto
             </a>
           </div>
         </div>
+
+        <figure className="hidden lg:block">
+          <div className="relative aspect-[4/5] overflow-hidden border border-line bg-surface">
+            <Image
+              src="/profile.jpeg"
+              alt="Retrato de Samuel Puerta Patiño"
+              fill
+              sizes="260px"
+              priority
+              className="object-cover object-top"
+            />
+          </div>
+        </figure>
       </div>
-    </div>
+    </section>
   );
 }

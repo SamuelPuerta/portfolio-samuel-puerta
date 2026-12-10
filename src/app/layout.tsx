@@ -1,37 +1,75 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { links, siteUrl } from "@/lib/data";
+
+const title = "Samuel Puerta Patiño — Ingeniería de sistemas y desarrollo de software";
+const description =
+  "Estudiante de Ingeniería de Sistemas en etapa final (Universidad de Antioquia) y auxiliar de programación en el SIU. Desarrollo de software con énfasis en backend, automatización e integración de sistemas, datos y machine learning. Proyectos, decisiones técnicas y código en GitHub.";
 
 export const metadata: Metadata = {
-  title: "Samuel Puerta — Software Developer | Backend",
-  description:
-    "Software Developer enfocado en backend (Java, Spring Boot, Python). Estudiante de Ingeniería de Sistemas (UdeA) y Auxiliar de Programación en la SIU. Especializado en APIs REST, bases de datos, Docker, testing y automatización.",
-  metadataBase: new URL("https://samuel-puerta.vercel.app"),
-  alternates: {
-    canonical: "/",
-  },
+  title: { default: title, template: "%s — Samuel Puerta Patiño" },
+  description,
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
+  authors: [{ name: "Samuel Puerta Patiño", url: siteUrl }],
   openGraph: {
-    title: "Samuel Puerta — Software Developer | Backend",
-    description:
-      "Software Developer enfocado en backend (Java, Spring Boot, Python). Estudiante de Ingeniería de Sistemas (UdeA) y Auxiliar de Programación en la SIU.",
-    url: "https://samuel-puerta.vercel.app",
-    siteName: "Samuel Puerta — Portfolio",
+    title,
+    description,
+    url: siteUrl,
+    siteName: "Samuel Puerta Patiño",
     type: "website",
     locale: "es_CO",
   },
-  twitter: {
-    card: "summary",
-    title: "Samuel Puerta — Software Developer | Backend",
-    description:
-      "Software Developer enfocado en backend (Java, Spring Boot, Python). Estudiante de Ingeniería de Sistemas (UdeA).",
-  },
+  twitter: { card: "summary_large_image", title, description },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0c0e10" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f3" },
+  ],
+};
+
+/*
+ * Se ejecuta antes del primer pintado: usa el tema guardado y, si no hay,
+ * el oscuro (sin mirar la preferencia del sistema operativo).
+ */
+const themeScript = `(function(){var t="dark";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})();`;
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Samuel Puerta Patiño",
+  url: siteUrl,
+  jobTitle: "Estudiante de Ingeniería de Sistemas",
+  affiliation: { "@type": "CollegeOrUniversity", name: "Universidad de Antioquia" },
+  address: { "@type": "PostalAddress", addressLocality: "Medellín", addressCountry: "CO" },
+  sameAs: [links.github, links.linkedin],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className="h-full">
-      <body className="crt min-h-full bg-base font-mono text-primary antialiased selection:bg-accent-green/25 selection:text-primary">
-        {children}
+    <html lang="es" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </head>
+      <body className="min-h-screen bg-bg text-fg antialiased selection:bg-accent/30">
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
+        >
+          Saltar al contenido
+        </a>
+        <Header />
+        <main id="contenido">{children}</main>
+        <Footer />
       </body>
     </html>
   );
