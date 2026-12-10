@@ -35,8 +35,7 @@ export function About() {
           </p>
           <p>
             Prefiero mostrar el código, las pruebas y las decisiones que
-            enumerar tecnologías: todo lo que aparece aquí tiene un repositorio
-            donde se puede revisar.
+            enumerar tecnologías: los proyectos de la sección 03 tienen su repositorio público para revisarlos.
           </p>
         </div>
       </div>

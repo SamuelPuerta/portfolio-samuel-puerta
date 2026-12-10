@@ -399,7 +399,7 @@ export const appliedProject = {
   nature:
     "Proyecto aplicado a una organización real, realizado durante la carrera. No fue un cargo ni un empleo, y es distinto de CITASalud, que es un proyecto académico.",
   summary:
-    "Formó parte de la renovación tecnológica de la IPS. El problema se identificó en reuniones con el cliente, y el módulo incluyó un asistente virtual para descongestionar el canal de comunicación con los pacientes.",
+    "Formó parte de la renovación tecnológica de la IPS. El problema se identificó en reuniones con el cliente.",
   points: [
     "Desarrollé el backend del módulo de agendamiento y un panel para que el personal gestione las citas internamente.",
     "Construí con n8n un flujo de asistente virtual por WhatsApp para descongestionar ese canal, con una máquina de estados para la conversación y sesiones en Redis.",
