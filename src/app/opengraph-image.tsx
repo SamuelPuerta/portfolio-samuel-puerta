@@ -28,7 +28,7 @@ export default function OpenGraphImage() {
             Samuel Puerta Patiño
           </div>
           <div style={{ marginTop: 28, fontSize: 36, color: "#a3acb5", lineHeight: 1.3 }}>
-            Ingeniería de sistemas y desarrollo de software, con énfasis en backend.
+            Del código a la solución: software Full Stack, datos e inteligencia artificial.
           </div>
         </div>
         <div style={{ fontSize: 26, color: "#8a939c", fontFamily: "monospace" }}>

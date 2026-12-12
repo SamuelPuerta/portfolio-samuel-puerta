@@ -183,6 +183,13 @@ export const projects: Project[] = [
         width: 646,
         height: 1070,
       },
+      {
+        src: "/projects/parlache-bienvenida.webp",
+        alt: "Ventana de bienvenida de Parlache del día con las reglas: ejemplos de letra en su lugar, en otro lugar y ausente, y notas sobre tildes y la Ñ y la palabra nueva cada medianoche.",
+        caption: "Instrucciones de bienvenida: cómo funcionan los colores y las reglas.",
+        width: 646,
+        height: 1070,
+      },
     ],
     docs: [
       {

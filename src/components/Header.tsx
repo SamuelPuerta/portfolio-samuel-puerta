@@ -36,6 +36,15 @@ export function Header() {
     return () => io.disconnect();
   }, [pathname]);
 
+  useEffect(() => {
+    if (!open) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const current = pathname === "/" ? active : "proyectos";
 
   return (
@@ -43,7 +52,8 @@ export function Header() {
       data-site-header
       className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-6 sm:pt-4"
     >
-      <div className="glass w-full max-w-5xl !rounded-full">
+      <div className="relative w-full max-w-5xl">
+      <div className="glass !rounded-full">
         <div className="flex items-center justify-between gap-3 px-4 py-2 sm:px-5">
           <Link
             href="/"
@@ -91,23 +101,34 @@ export function Header() {
           </div>
         </div>
 
-        {open && (
-          <nav id="menu-movil" aria-label="Principal (móvil)" className="border-t border-line md:hidden">
-            <ul className="flex flex-col p-2 text-base">
-              {nav.map((item) => (
-                <li key={item.id}>
-                  <Link
-                    href={`/#${item.id}`}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-3 text-muted hover:bg-white/5 hover:text-accent"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
+      </div>
+
+      {open && (
+        <nav
+          id="menu-movil"
+          aria-label="Principal (móvil)"
+          className="glass !rounded-3xl !bg-surface/95 absolute inset-x-0 top-full mt-2 md:hidden"
+        >
+          <ul className="flex flex-col p-2 text-lg">
+            {nav.map((item) => (
+              <li key={item.id}>
+                <Link
+                  href={`/#${item.id}`}
+                  onClick={() => setOpen(false)}
+                  aria-current={current === item.id ? "true" : undefined}
+                  className={`block rounded-2xl px-5 py-3.5 transition-colors ${
+                    current === item.id
+                      ? "bg-accent/15 text-accent"
+                      : "text-fg hover:bg-white/5 hover:text-accent"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       </div>
     </header>
   );

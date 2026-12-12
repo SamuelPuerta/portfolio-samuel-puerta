@@ -4,14 +4,16 @@ import { links } from "@/lib/data";
 import { Typewriter } from "./Typewriter";
 
 const phrases = [
+  "desarrollo Full Stack",
   "backend · APIs · bases de datos",
   "cloud serverless en AWS",
+  "datos e inteligencia artificial",
   "automatización e integración",
   "apps móviles con Kotlin",
-  "machine learning como servicio",
 ];
 
 const facts: [string, string][] = [
+  ["nombre", "Samuel Puerta Patiño"],
   ["formación", "Ing. de Sistemas · UdeA (etapa final)"],
   ["trabajo", "Auxiliar de Programación · SIU-UdeA"],
   ["ubicación", "Medellín, Colombia"],
@@ -39,9 +41,8 @@ export function Hero() {
             style={{ "--d": "120ms" } as React.CSSProperties}
             className="title-xl mt-5 text-[clamp(2.6rem,5.4vw,5rem)]"
           >
-            Construyo software.
-            <br />
-            <span className="text-accent">Backend primero.</span>
+            Del código a<br />
+            <span className="text-accent">la solución.</span>
           </h1>
 
           <p
@@ -58,12 +59,9 @@ export function Hero() {
             style={{ "--d": "340ms" } as React.CSSProperties}
             className="mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl"
           >
-            Soy Samuel Puerta Patiño. Estudio Ingeniería de Sistemas en la
-            Universidad de Antioquia, ya en la etapa final, y trabajo como
-            auxiliar de programación en el SIU. Diseño y construyo software con énfasis en backend. Me gusta entender
-            bien un problema antes de escribir código: modelar los datos,
-            definir la API, automatizar lo repetitivo y dejar el sistema
-            probado y fácil de desplegar.
+            Construyo tecnología con propósito. Desarrollo software Full Stack y
+            exploro el potencial de los datos y la inteligencia artificial para
+            crear productos tecnológicos útiles, funcionales y bien construidos.
           </p>
 
           <div
@@ -101,8 +99,8 @@ export function Hero() {
             className="mt-12 grid max-w-2xl gap-x-8 gap-y-2 font-mono text-sm sm:grid-cols-1"
           >
             {facts.map(([k, v]) => (
-              <div key={k} className="flex flex-wrap gap-x-3">
-                <dt className="w-24 shrink-0 text-accent">{k}:</dt>
+              <div key={k} className="flex flex-col sm:flex-row sm:gap-x-3">
+                <dt className="shrink-0 text-accent sm:w-24">{k}:</dt>
                 <dd className="text-muted">{v}</dd>
               </div>
             ))}
@@ -140,13 +138,13 @@ export function Hero() {
           </div>
 
           <span className="glass float-a !rounded-full absolute -left-8 top-16 px-4 py-2 font-mono text-xs text-accent">
-            backend
+            full stack
           </span>
           <span className="glass float-b !rounded-full absolute -right-6 top-1/2 px-4 py-2 font-mono text-xs text-accent-2">
             cloud
           </span>
           <span className="glass float-c !rounded-full absolute -left-4 bottom-20 px-4 py-2 font-mono text-xs text-fg">
-            ML
+            datos e IA
           </span>
         </figure>
       </div>

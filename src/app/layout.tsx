@@ -9,7 +9,7 @@ import { links, siteUrl } from "@/lib/data";
 
 const title = "Samuel Puerta Patiño — Ingeniería de sistemas y desarrollo de software";
 const description =
-  "Estudiante de Ingeniería de Sistemas en etapa final (Universidad de Antioquia) y auxiliar de programación en el SIU. Desarrollo de software con énfasis en backend, automatización e integración de sistemas, datos y machine learning. Proyectos, decisiones técnicas y código en GitHub.";
+  "Estudiante de Ingeniería de Sistemas en etapa final (Universidad de Antioquia) y auxiliar de programación en el SIU. Desarrollo de software Full Stack, backend, automatización e integración de sistemas, datos e inteligencia artificial. Proyectos, decisiones técnicas y código en GitHub.";
 
 export const metadata: Metadata = {
   title: { default: title, template: "%s — Samuel Puerta Patiño" },

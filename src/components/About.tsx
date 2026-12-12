@@ -4,7 +4,7 @@ const cards = [
   {
     k: "01",
     title: "Qué hago",
-    body: "Mi trabajo se concentra en el backend: modelar datos, diseñar APIs, escribir pruebas y automatizar el despliegue. También construyo apps móviles nativas con Kotlin y Jetpack Compose.",
+    body: "Desarrollo software de punta a punta: modelar datos, diseñar APIs, escribir pruebas, automatizar el despliegue y construir interfaces web y apps móviles nativas con Kotlin y Jetpack Compose.",
   },
   {
     k: "02",
