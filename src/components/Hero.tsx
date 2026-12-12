@@ -110,7 +110,7 @@ export function Hero() {
         <figure
           data-reveal
           style={{ "--d": "300ms" } as React.CSSProperties}
-          className="relative mx-auto hidden w-full max-w-[440px] lg:block"
+          className="relative order-first mx-auto w-full max-w-[250px] sm:max-w-[320px] lg:order-last lg:max-w-[440px]"
         >
           <div className="glass !rounded-[28px] p-3" data-tilt>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[20px]">
@@ -118,7 +118,7 @@ export function Hero() {
                 src="/profile.jpeg"
                 alt="Retrato de Samuel Puerta Patiño"
                 fill
-                sizes="440px"
+                sizes="(min-width: 1024px) 440px, 320px"
                 priority
                 className="object-cover object-top"
               />
@@ -137,13 +137,13 @@ export function Hero() {
             </div>
           </div>
 
-          <span className="glass float-a !rounded-full absolute -left-8 top-16 px-4 py-2 font-mono text-xs text-accent">
+          <span className="glass float-a !rounded-full absolute left-2 top-10 sm:-left-8 sm:top-16 px-4 py-2 font-mono text-xs text-accent">
             full stack
           </span>
-          <span className="glass float-b !rounded-full absolute -right-6 top-1/2 px-4 py-2 font-mono text-xs text-accent-2">
+          <span className="glass float-b !rounded-full absolute right-2 top-1/2 sm:-right-6 px-4 py-2 font-mono text-xs text-accent-2">
             cloud
           </span>
-          <span className="glass float-c !rounded-full absolute -left-4 bottom-20 px-4 py-2 font-mono text-xs text-fg">
+          <span className="glass float-c !rounded-full absolute left-2 bottom-16 sm:-left-4 sm:bottom-20 px-4 py-2 font-mono text-xs text-fg">
             datos e IA
           </span>
         </figure>
