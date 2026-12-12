@@ -37,10 +37,11 @@ export function Hero() {
             id="titulo"
             data-reveal
             style={{ "--d": "120ms" } as React.CSSProperties}
-            className="title-xl mt-5 text-[clamp(2.5rem,5.6vw,5.2rem)]"
+            className="title-xl mt-5 text-[clamp(2.6rem,5.4vw,5rem)]"
           >
-            Diseño y construyo software,{" "}
-            <span className="text-gradient">con énfasis en backend.</span>
+            Construyo software.
+            <br />
+            <span className="text-accent">Backend primero.</span>
           </h1>
 
           <p
@@ -59,10 +60,10 @@ export function Hero() {
           >
             Soy Samuel Puerta Patiño. Estudio Ingeniería de Sistemas en la
             Universidad de Antioquia, ya en la etapa final, y trabajo como
-            auxiliar de programación en el SIU. Me gusta entender bien un
-            problema antes de escribir código: modelar los datos, definir la
-            API, automatizar lo repetitivo y dejar el sistema probado y fácil de
-            desplegar.
+            auxiliar de programación en el SIU. Diseño y construyo software con énfasis en backend. Me gusta entender
+            bien un problema antes de escribir código: modelar los datos,
+            definir la API, automatizar lo repetitivo y dejar el sistema
+            probado y fácil de desplegar.
           </p>
 
           <div

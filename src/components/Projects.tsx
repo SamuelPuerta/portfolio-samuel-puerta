@@ -113,21 +113,44 @@ function ProjectCard({
             </div>
           </div>
 
-          {large && p.image && (
+          {large && (p.screenshots?.length || p.image) && (
             <div
-              className={`relative min-h-[280px] overflow-hidden border-t border-line/70 lg:min-h-full lg:border-t-0 ${
+              className={`relative flex min-h-[320px] items-center justify-center overflow-hidden border-t border-line/70 bg-[radial-gradient(circle_at_50%_45%,var(--glow),transparent_70%)] px-6 py-10 lg:min-h-full lg:border-t-0 ${
                 flip ? "lg:order-1 lg:border-r" : "lg:border-l"
-              } ${p.slug === "rutaudea" ? "bg-[#f4f4f2]" : "bg-[#111]"}`}
+              }`}
             >
-              <Image
-                src={p.image.src}
-                alt={p.image.alt}
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className={`transition-transform duration-700 group-hover:scale-[1.04] ${
-                  p.slug === "rutaudea" ? "object-contain p-4" : "object-cover"
-                }`}
-              />
+              {p.screenshots?.length ? (
+                <div className="flex items-center justify-center gap-4">
+                  {p.screenshots.map((shot, k) => (
+                    <div
+                      key={shot.src}
+                      className={`overflow-hidden rounded-[22px] border border-white/15 bg-black shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)] transition-transform duration-500 group-hover:-translate-y-2 ${
+                        p.screenshots!.length > 1
+                          ? `w-[150px] sm:w-[170px] ${k === 1 ? "mt-10" : ""}`
+                          : "w-[210px] sm:w-[230px]"
+                      }`}
+                      style={{ transitionDelay: `${k * 60}ms` }}
+                    >
+                      <Image
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        sizes="230px"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <Image
+                  src={p.image!.src}
+                  alt={p.image!.alt}
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              )}
               <div aria-hidden="true" className="sheen pointer-events-none absolute inset-0" />
             </div>
           )}

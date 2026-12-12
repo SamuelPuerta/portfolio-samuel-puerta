@@ -18,7 +18,7 @@ export function SectionHeading({
       </p>
       <h2
         id={id}
-        className="title-xl text-gradient mt-3 text-[clamp(2.6rem,7vw,5.5rem)]"
+        className="title-xl mt-3 text-fg text-[clamp(2.6rem,7vw,5.5rem)]"
       >
         {title}
       </h2>

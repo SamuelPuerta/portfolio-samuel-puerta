@@ -28,7 +28,7 @@ export function Contact() {
         </p>
         <a
           href={`mailto:${links.email}`}
-          className="title-xl text-gradient mt-4 block break-all text-[clamp(1.6rem,4.6vw,4rem)] underline-offset-8 hover:underline"
+          className="title-xl mt-4 text-accent block break-all text-[clamp(1.6rem,4.6vw,4rem)] underline-offset-8 hover:underline"
         >
           {links.email}
         </a>

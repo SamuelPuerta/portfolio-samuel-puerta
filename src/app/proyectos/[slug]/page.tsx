@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <h1
           data-reveal
           style={{ "--d": "100ms" } as React.CSSProperties}
-          className="title-xl text-gradient mt-5 text-[clamp(2.8rem,8vw,7rem)]"
+          className="title-xl mt-5 text-fg text-[clamp(2.8rem,8vw,7rem)]"
         >
           {project.name}
         </h1>
@@ -168,6 +168,32 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <Block title="Solución">
           <BulletList items={project.solution} />
         </Block>
+        {project.screenshots && project.screenshots.length > 0 && (
+          <section data-reveal className="glass p-6 sm:p-10">
+            <h2 className="font-mono text-sm text-accent">
+              <span className="text-subtle">##</span> Así se ve
+            </h2>
+            <div className="mt-8 flex flex-wrap items-start justify-center gap-8">
+              {project.screenshots.map((shot) => (
+                <figure key={shot.src} className="w-full max-w-[280px]">
+                  <div className="overflow-hidden rounded-[26px] border border-white/15 bg-black shadow-[0_28px_70px_-24px_rgba(0,0,0,0.7)]">
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={shot.width}
+                      height={shot.height}
+                      sizes="280px"
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="mt-4 text-center font-mono text-xs text-subtle">
+                    {shot.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
         {project.image && (
           <figure data-reveal className="glass p-4 sm:p-6">
             <div

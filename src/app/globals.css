@@ -141,7 +141,7 @@ body {
   z-index: 1;
   pointer-events: none;
   background: radial-gradient(
-    520px circle at var(--mx, -999px) var(--my, -999px),
+    390px circle at var(--mx, -999px) var(--my, -999px),
     var(--glow),
     transparent 62%
   );
@@ -213,12 +213,6 @@ body {
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 0.98;
-}
-.text-gradient {
-  background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 .caret::after {
   content: "▊";

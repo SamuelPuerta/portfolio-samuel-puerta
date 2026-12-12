@@ -36,6 +36,7 @@ export type Project = {
   demo?: { href: string; label: string };
   docs?: { href: string; label: string }[];
   demoNote?: string;
+  screenshots?: { src: string; alt: string; caption: string; width: number; height: number }[];
   platform?: string;
   image?: { src: string; alt: string; caption: string; width: number; height: number };
 };
@@ -95,6 +96,22 @@ export const projects: Project[] = [
       "No hay una versión instalable ni una demo pública enlazada.",
     ],
     repo: "https://github.com/maikol0629/rutaUdea",
+    screenshots: [
+      {
+        src: "/projects/rutaudea-home.webp",
+        alt: "Pantalla de inicio de RutaUdeA: saludo, racha de estudio de 1 día, tarjeta de simulacro completo de 80 preguntas, acceso a Pruébate y a Práctica.",
+        caption: "Inicio: racha, simulacro completo, Pruébate y módulos.",
+        width: 600,
+        height: 1289,
+      },
+      {
+        src: "/projects/rutaudea-login.webp",
+        alt: "Pantalla de inicio de sesión de RutaUdeA con botón de Google, campos de correo y contraseña y opción para crear cuenta.",
+        caption: "Inicio de sesión con Google o con correo.",
+        width: 600,
+        height: 1262,
+      },
+    ],
     image: {
       src: "/projects/rutaudea-arquitectura.webp",
       alt: "Diagrama de arquitectura de RutaUdeA por capas: interfaz con Compose, ViewModel, dominio, repositorio y fuentes de datos Room, Firestore y Firebase Auth.",
@@ -158,6 +175,15 @@ export const projects: Project[] = [
       href: "https://d3n55jo239aice.cloudfront.net/",
       label: "Jugar",
     },
+    screenshots: [
+      {
+        src: "/projects/parlache-juego.webp",
+        alt: "Parlache del día en el móvil: tablero de seis intentos de cinco letras sobre un paisaje de montañas verdes y teclado en pantalla con la Ñ.",
+        caption: "El juego en el móvil: tablero de seis intentos y teclado en pantalla.",
+        width: 646,
+        height: 1070,
+      },
+    ],
     docs: [
       {
         href: "https://github.com/SamuelPuerta/parlache-del-dia/blob/main/docs/DOCUMENTO_TECNICO.md",
