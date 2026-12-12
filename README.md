@@ -40,6 +40,15 @@ primera visita (no se consulta la preferencia del sistema operativo). La elecci�
 manual se guarda en `localStorage` y un script en `<head>` la aplica antes del
 primer pintado para evitar el parpadeo.
 
+## Efectos visuales
+
+Estética de terminal con vidrio translúcido: fondo animado en canvas (lluvia de
+glifos tenue + red de partículas que reacciona al cursor y deja chispas), luz que
+sigue al puntero, foco de luz e inclinación 3D en las tarjetas y revelado al hacer
+scroll. Está implementado en `BackgroundFX.tsx` e `Interactions.tsx`; los estilos
+de vidrio (`.glass`) y las animaciones están en `globals.css`. Todo respeta
+`prefers-reduced-motion` y se pausa con la pestaña oculta.
+
 ## Desarrollo
 
 ```bash

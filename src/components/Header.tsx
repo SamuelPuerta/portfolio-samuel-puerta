@@ -1,32 +1,105 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [
-  { href: "/#sobre-mi", label: "Sobre mí" },
-  { href: "/#experiencia", label: "Experiencia" },
-  { href: "/#proyectos", label: "Proyectos" },
-  { href: "/#habilidades", label: "Habilidades" },
-  { href: "/#contacto", label: "Contacto" },
+  { id: "sobre-mi", label: "Sobre mí" },
+  { id: "experiencia", label: "Experiencia" },
+  { id: "proyectos", label: "Proyectos" },
+  { id: "habilidades", label: "Habilidades" },
+  { id: "contacto", label: "Contacto" },
 ];
 
 export function Header() {
+  const pathname = usePathname();
+  const [active, setActive] = useState<string>("");
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const targets = nav
+      .map((n) => document.getElementById(n.id))
+      .filter((el): el is HTMLElement => !!el);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(e.target.id);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, [pathname]);
+
+  const current = pathname === "/" ? active : "proyectos";
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-        <Link
-          href="/"
-          className="font-mono text-sm text-fg transition-colors hover:text-accent"
-        >
-          samuel<span className="text-accent">.</span>puerta
-        </Link>
-        <div className="flex items-center gap-4">
+    <header
+      data-site-header
+      className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-6 sm:pt-4"
+    >
+      <div className="glass w-full max-w-5xl !rounded-full">
+        <div className="flex items-center justify-between gap-3 px-4 py-2 sm:px-5">
+          <Link
+            href="/"
+            className="font-mono text-sm text-fg transition-colors hover:text-accent"
+          >
+            <span className="text-accent">samuel</span>@udea
+            <span className="text-subtle">:~$</span>
+          </Link>
+
           <nav aria-label="Principal" className="hidden md:block">
-            <ul className="flex items-center gap-6 text-sm text-muted">
+            <ul className="flex items-center gap-1 text-sm">
+              {nav.map((item) => {
+                const on = current === item.id;
+                return (
+                  <li key={item.id}>
+                    <Link
+                      href={`/#${item.id}`}
+                      aria-current={on ? "true" : undefined}
+                      className={`rounded-full px-3 py-1.5 transition-colors ${
+                        on
+                          ? "bg-accent/15 text-accent"
+                          : "text-muted hover:bg-white/5 hover:text-fg"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              type="button"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-subtle text-muted transition-colors hover:border-accent hover:text-accent md:hidden"
+              aria-expanded={open}
+              aria-controls="menu-movil"
+              aria-label={open ? "Cerrar menú" : "Abrir menú"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <nav id="menu-movil" aria-label="Principal (móvil)" className="border-t border-line md:hidden">
+            <ul className="flex flex-col p-2 text-base">
               {nav.map((item) => (
-                <li key={item.href}>
+                <li key={item.id}>
                   <Link
-                    href={item.href}
-                    className="transition-colors hover:text-accent"
+                    href={`/#${item.id}`}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-xl px-4 py-3 text-muted hover:bg-white/5 hover:text-accent"
                   >
                     {item.label}
                   </Link>
@@ -34,23 +107,8 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <ThemeToggle />
-        </div>
+        )}
       </div>
-      <nav
-        aria-label="Principal (móvil)"
-        className="border-t border-line md:hidden"
-      >
-        <ul className="flex gap-5 overflow-x-auto px-5 py-2 text-sm text-muted [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {nav.map((item) => (
-            <li key={item.href} className="shrink-0">
-              <Link href={item.href} className="hover:text-accent">
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </header>
   );
 }

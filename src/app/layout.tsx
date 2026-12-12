@@ -3,6 +3,8 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { BackgroundFX } from "@/components/BackgroundFX";
+import { Interactions } from "@/components/Interactions";
 import { links, siteUrl } from "@/lib/data";
 
 const title = "Samuel Puerta Patiño — Ingeniería de sistemas y desarrollo de software";
@@ -28,8 +30,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0c0e10" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#07090b" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f6f3" },
   ],
 };
 
@@ -37,7 +39,7 @@ export const viewport: Viewport = {
  * Se ejecuta antes del primer pintado: usa el tema guardado y, si no hay,
  * el oscuro (sin mirar la preferencia del sistema operativo).
  */
-const themeScript = `(function(){var t="dark";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})();`;
+const themeScript = `(function(){var t="dark";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -61,15 +63,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen bg-bg text-fg antialiased selection:bg-accent/30">
+        <div className="scroll-progress" aria-hidden="true" />
+        <div className="aurora" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <BackgroundFX />
+        <div className="cursor-glow" aria-hidden="true" />
+        <Interactions />
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
         >
           Saltar al contenido
         </a>
         <Header />
-        <main id="contenido">{children}</main>
-        <Footer />
+        <div className="relative z-10">
+          <main id="contenido">{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

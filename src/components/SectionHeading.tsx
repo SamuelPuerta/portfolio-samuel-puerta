@@ -1,27 +1,29 @@
 export function SectionHeading({
   index,
   id,
+  path,
   title,
   intro,
 }: {
   index: string;
   id: string;
+  path: string;
   title: string;
   intro?: string;
 }) {
   return (
-    <div className="mb-10 border-t border-line pt-6">
-      <p className="font-mono text-xs text-accent">{index}</p>
+    <div data-reveal className="mb-12 sm:mb-16">
+      <p className="font-mono text-sm text-accent">
+        <span className="text-subtle">{index} /</span> {path}
+      </p>
       <h2
         id={id}
-        className="mt-2 font-serif text-3xl tracking-tight text-fg sm:text-4xl"
+        className="title-xl text-gradient mt-3 text-[clamp(2.6rem,7vw,5.5rem)]"
       >
         {title}
       </h2>
       {intro && (
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
-          {intro}
-        </p>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted">{intro}</p>
       )}
     </div>
   );

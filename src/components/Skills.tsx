@@ -1,68 +1,89 @@
+import Link from "next/link";
+import {
+  Boxes,
+  Brain,
+  Code2,
+  Database,
+  Server,
+  Workflow,
+} from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { projects, skillAreas } from "@/lib/data";
-import Link from "next/link";
 
 const slugByShort = new Map(projects.map((p) => [p.short, p.slug]));
+const icons = [Code2, Server, Database, Workflow, Brain, Boxes];
 
 export function Skills() {
   return (
     <section
       id="habilidades"
       aria-labelledby="habilidades-titulo"
-      className="mx-auto max-w-6xl px-5 py-16 sm:px-8"
+      className="mx-auto max-w-[1400px] px-5 py-24 sm:px-10"
     >
       <SectionHeading
         index="04"
         id="habilidades-titulo"
+        path="~/habilidades"
         title="Habilidades"
         intro="Organizadas por área y ligadas a los proyectos donde las usé. Cuando el uso fue puntual o introductorio, lo indico."
       />
-      <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
-        {skillAreas.map((area) => (
-          <div key={area.area}>
-            <h3 className="font-serif text-xl tracking-tight text-fg">
-              {area.area}
-            </h3>
-            <p className="mt-1 text-sm text-muted">{area.description}</p>
-            <dl className="mt-4 divide-y divide-line border-y border-line">
-              {area.skills.map((s) => (
-                <div
-                  key={s.name}
-                  className="grid gap-1 py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:gap-4"
-                >
-                  <dt className="text-sm text-fg">
-                    {s.name}
-                    {s.note && (
-                      <span className="ml-2 font-mono text-[11px] text-subtle">
-                        {s.note}
-                      </span>
-                    )}
-                  </dt>
-                  <dd className="text-sm text-muted">
-                    {s.usedIn.map((label, i) => {
-                      const slug = slugByShort.get(label);
-                      return (
-                        <span key={label}>
-                          {i > 0 && ", "}
-                          {slug ? (
-                            <Link
-                              href={`/proyectos/${slug}`}
-                              className="prose-link"
-                            >
-                              {label}
-                            </Link>
-                          ) : (
-                            label
-                          )}
-                        </span>
-                      );
-                    })}
-                  </dd>
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {skillAreas.map((area, i) => {
+          const Icon = icons[i % icons.length];
+          return (
+            <div
+              key={area.area}
+              data-reveal
+              style={{ "--d": `${(i % 3) * 100}ms` } as React.CSSProperties}
+            >
+              <div data-tilt className="glass h-full p-7">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent/40 bg-accent/10 text-accent">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-mono text-xl font-semibold tracking-tight text-fg">
+                    {area.area}
+                  </h3>
                 </div>
-              ))}
-            </dl>
-          </div>
-        ))}
+                <p className="mt-3 text-sm text-muted">{area.description}</p>
+                <dl className="mt-5 divide-y divide-line/70">
+                  {area.skills.map((s) => (
+                    <div key={s.name} className="grid gap-1 py-2.5">
+                      <dt className="text-sm text-fg">
+                        {s.name}
+                        {s.note && (
+                          <span className="ml-2 font-mono text-[11px] text-subtle">
+                            {s.note}
+                          </span>
+                        )}
+                      </dt>
+                      <dd className="text-xs text-muted">
+                        {s.usedIn.map((label, k) => {
+                          const slug = slugByShort.get(label);
+                          return (
+                            <span key={label}>
+                              {k > 0 && ", "}
+                              {slug ? (
+                                <Link
+                                  href={`/proyectos/${slug}`}
+                                  className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
+                                >
+                                  {label}
+                                </Link>
+                              ) : (
+                                label
+                              )}
+                            </span>
+                          );
+                        })}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

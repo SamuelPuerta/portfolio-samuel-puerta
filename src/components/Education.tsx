@@ -6,23 +6,24 @@ export function Education() {
     <section
       id="formacion"
       aria-labelledby="formacion-titulo"
-      className="mx-auto max-w-6xl px-5 py-16 sm:px-8"
+      className="mx-auto max-w-[1400px] px-5 py-24 sm:px-10"
     >
-      <SectionHeading index="05" id="formacion-titulo" title="Formación" />
-      <ol className="divide-y divide-line border-y border-line">
-        {education.map((item) => (
+      <SectionHeading index="05" id="formacion-titulo" path="~/formacion" title="Formación" />
+      <ol className="grid gap-5 lg:grid-cols-3">
+        {education.map((item, i) => (
           <li
             key={item.role + item.org}
-            className="grid gap-1 py-5 sm:grid-cols-[200px_1fr] sm:gap-8"
+            data-reveal
+            style={{ "--d": `${i * 110}ms` } as React.CSSProperties}
           >
-            <p className="font-mono text-sm text-muted">{item.period}</p>
-            <div>
-              <p className="text-lg text-fg">{item.role}</p>
-              <p className="text-sm text-muted">{item.org}</p>
+            <div data-tilt className="glass h-full p-7">
+              <p className="font-mono text-sm text-accent">{item.period}</p>
+              <p className="mt-3 font-mono text-xl font-semibold leading-snug text-fg">
+                {item.role}
+              </p>
+              <p className="mt-1 text-sm text-muted">{item.org}</p>
               {item.detail && (
-                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
-                  {item.detail}
-                </p>
+                <p className="mt-4 text-sm leading-relaxed text-muted">{item.detail}</p>
               )}
             </div>
           </li>

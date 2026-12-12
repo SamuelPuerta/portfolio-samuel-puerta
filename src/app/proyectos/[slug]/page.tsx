@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, GitBranch } from "lucide-react";
-import { ModeBadge, Tag } from "@/components/Tag";
+import { ArrowLeft, ArrowRight, ArrowUpRight, GitBranch, Info, Play } from "lucide-react";
+import { LiveBadge, ModeBadge, Tag } from "@/components/Tag";
 import { getProject, projects } from "@/lib/data";
 
 type Params = { slug: string };
@@ -34,31 +34,25 @@ export async function generateMetadata({
   };
 }
 
-function Block({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-4 border-t border-line py-8 lg:grid-cols-[200px_1fr] lg:gap-10">
-      <h2 className="font-mono text-xs uppercase tracking-widest text-subtle">
-        {title}
-      </h2>
-      <div className="max-w-3xl leading-relaxed text-fg">{children}</div>
+    <section data-reveal className="glass p-7 sm:p-10">
+      <div className="grid gap-5 lg:grid-cols-[210px_1fr] lg:gap-12">
+        <h2 className="font-mono text-sm text-accent">
+          <span className="text-subtle">##</span> {title}
+        </h2>
+        <div className="max-w-3xl text-[17px] leading-relaxed text-fg">{children}</div>
+      </div>
     </section>
   );
 }
 
 function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-3.5">
       {items.map((item) => (
         <li key={item} className="flex gap-3">
-          <span aria-hidden="true" className="text-accent">
-            –
-          </span>
+          <span aria-hidden="true" className="font-mono text-accent">›</span>
           <span>{item}</span>
         </li>
       ))}
@@ -66,82 +60,108 @@ function BulletList({ items }: { items: string[] }) {
   );
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<Params>;
-}) {
+export default async function ProjectPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
 
   const index = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
+  const tall = !!project.image && project.image.height > project.image.width;
 
   return (
-    <article className="mx-auto max-w-6xl px-5 pb-24 pt-10 sm:px-8 sm:pt-14">
+    <article className="mx-auto max-w-[1400px] px-5 pb-28 pt-32 sm:px-10">
       <Link
         href="/#proyectos"
-        className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+        className="glass !rounded-full inline-flex items-center gap-2 px-4 py-2 text-sm text-muted hover:text-accent"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Todos los proyectos
       </Link>
 
-      <header className="mt-8">
-        <div className="flex flex-wrap items-center gap-3">
+      <header className="mt-10">
+        <div data-reveal className="flex flex-wrap items-center gap-2">
+          <span className="font-mono text-sm text-accent">~/proyectos/{project.slug}</span>
           <ModeBadge mode={project.mode} />
-          <span className="font-mono text-xs text-subtle">
-            {project.year} · {project.status}
-          </span>
+          {project.platform && <Tag>{project.platform}</Tag>}
+          {project.demo && <LiveBadge>Demo en línea</LiveBadge>}
         </div>
-        <h1 className="mt-5 font-serif text-4xl tracking-tight text-fg sm:text-5xl">
+        <h1
+          data-reveal
+          style={{ "--d": "100ms" } as React.CSSProperties}
+          className="title-xl text-gradient mt-5 text-[clamp(2.8rem,8vw,7rem)]"
+        >
           {project.name}
         </h1>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">
+        <p
+          data-reveal
+          style={{ "--d": "200ms" } as React.CSSProperties}
+          className="mt-6 max-w-3xl text-xl leading-relaxed text-muted sm:text-2xl"
+        >
           {project.tagline}
         </p>
-        <p className="mt-3 text-sm text-subtle">
-          {project.kind}
+        <p
+          data-reveal
+          style={{ "--d": "260ms" } as React.CSSProperties}
+          className="mt-4 font-mono text-xs text-subtle"
+        >
+          {project.kind} · {project.year} · {project.status}
           {project.modeNote ? ` · ${project.modeNote}` : ""}
         </p>
-        <div className="mt-7 flex flex-wrap gap-3 text-sm">
-          <a
-            href={project.repo}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 bg-accent px-5 py-2.5 font-medium text-accent-fg transition-opacity hover:opacity-90"
-          >
-            <GitBranch className="h-4 w-4" aria-hidden="true" />
-            Repositorio
-          </a>
+        <div
+          data-reveal
+          style={{ "--d": "320ms" } as React.CSSProperties}
+          className="mt-8 flex flex-wrap gap-3 text-base"
+        >
           {project.demo && (
             <a
               href={project.demo.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-subtle px-5 py-2.5 text-fg transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-semibold text-accent-fg shadow-[0_0_40px_-10px_var(--accent)] transition-transform hover:-translate-y-0.5"
             >
+              <Play className="h-4 w-4" aria-hidden="true" />
               {project.demo.label}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           )}
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noreferrer"
+            className={`inline-flex items-center gap-2 rounded-full px-6 py-3 ${
+              project.demo
+                ? "glass !rounded-full text-fg"
+                : "bg-accent font-semibold text-accent-fg shadow-[0_0_40px_-10px_var(--accent)] transition-transform hover:-translate-y-0.5"
+            }`}
+          >
+            <GitBranch className="h-4 w-4" aria-hidden="true" />
+            Repositorio
+          </a>
           {project.docs?.map((d) => (
             <a
               key={d.href}
               href={d.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-subtle px-5 py-2.5 text-fg transition-colors hover:border-accent hover:text-accent"
+              className="glass !rounded-full inline-flex items-center gap-2 px-6 py-3 text-fg"
             >
               {d.label}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           ))}
         </div>
+        {project.demoNote && (
+          <p
+            data-reveal
+            className="glass mt-6 flex max-w-3xl gap-3 p-4 text-sm leading-relaxed text-muted"
+          >
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />
+            {project.demoNote}
+          </p>
+        )}
       </header>
 
-      <div className="mt-12">
+      <div className="mt-14 space-y-5">
         <Block title="Contexto y problema">
           <p>{project.problem}</p>
         </Block>
@@ -149,23 +169,25 @@ export default async function ProjectPage({
           <BulletList items={project.solution} />
         </Block>
         {project.image && (
-          <section className="border-t border-line py-8">
-            <figure>
-              <div className="overflow-hidden border border-line bg-[#111]">
-                <Image
-                  src={project.image.src}
-                  alt={project.image.alt}
-                  width={project.image.width}
-                  height={project.image.height}
-                  sizes="(min-width: 1152px) 1088px, 100vw"
-                  className="h-auto w-full"
-                />
-              </div>
-              <figcaption className="mt-3 text-xs text-subtle">
-                {project.image.caption}
-              </figcaption>
-            </figure>
-          </section>
+          <figure data-reveal className="glass p-4 sm:p-6">
+            <div
+              className={`mx-auto overflow-hidden rounded-2xl border border-line/70 ${
+                tall ? "max-w-[560px] bg-[#f4f4f2]" : "bg-[#111]"
+              }`}
+            >
+              <Image
+                src={project.image.src}
+                alt={project.image.alt}
+                width={project.image.width}
+                height={project.image.height}
+                sizes={tall ? "560px" : "(min-width: 1400px) 1300px, 100vw"}
+                className="h-auto w-full"
+              />
+            </div>
+            <figcaption className="mt-4 text-center font-mono text-xs text-subtle">
+              {project.image.caption}
+            </figcaption>
+          </figure>
         )}
         <Block title="Mi contribución">
           <BulletList items={project.contribution} />
@@ -190,18 +212,12 @@ export default async function ProjectPage({
         </Block>
       </div>
 
-      <nav
-        aria-label="Siguiente proyecto"
-        className="mt-6 border-t border-line pt-8"
-      >
-        <Link
-          href={`/proyectos/${next.slug}`}
-          className="group inline-flex flex-col gap-1"
-        >
+      <nav aria-label="Siguiente proyecto" data-reveal className="mt-14">
+        <Link href={`/proyectos/${next.slug}`} className="glass group block p-8 sm:p-10">
           <span className="font-mono text-xs text-subtle">Siguiente proyecto</span>
-          <span className="inline-flex items-center gap-2 font-serif text-2xl text-fg transition-colors group-hover:text-accent">
+          <span className="title-xl mt-2 flex items-center gap-3 text-[clamp(1.8rem,4vw,3.2rem)] text-fg transition-colors group-hover:text-accent">
             {next.name}
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            <ArrowRight className="h-8 w-8 transition-transform group-hover:translate-x-2" aria-hidden="true" />
           </span>
         </Link>
       </nav>

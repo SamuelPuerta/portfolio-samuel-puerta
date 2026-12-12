@@ -30,11 +30,9 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={
-        theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
-      }
+      aria-label={theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       title={theme === "dark" ? "Tema claro" : "Tema oscuro"}
-      className="inline-flex h-9 w-9 items-center justify-center border border-subtle text-muted transition-colors hover:border-accent hover:text-accent"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-subtle text-muted transition-all hover:rotate-12 hover:border-accent hover:text-accent"
     >
       <Sun className="icon-to-light h-4 w-4" aria-hidden="true" />
       <Moon className="icon-to-dark h-4 w-4" aria-hidden="true" />

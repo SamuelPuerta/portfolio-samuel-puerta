@@ -35,10 +35,74 @@ export type Project = {
   repo: string;
   demo?: { href: string; label: string };
   docs?: { href: string; label: string }[];
+  demoNote?: string;
+  platform?: string;
   image?: { src: string; alt: string; caption: string; width: number; height: number };
 };
 
 export const projects: Project[] = [
+  {
+    slug: "rutaudea",
+    name: "RutaUdeA",
+    short: "RutaUdeA",
+    tagline:
+      "App Android para prepararse para el examen de admisión de la Universidad de Antioquia: simulacros, práctica, progreso y banco de preguntas que funciona sin conexión.",
+    kind: "Académico · Proyecto Integrador 2 (UdeA)",
+    mode: "En equipo",
+    modeNote: "Varios autores en el historial; más de dos tercios de los commits son míos (44 de 64)",
+    platform: "Android",
+    year: "2026",
+    status: "MVP del aspirante completo",
+    problem:
+      "Quien se prepara para el examen de admisión necesita practicar razonamiento lógico y lectura crítica con preguntas parecidas a las reales, saber en qué temas falla y poder hacerlo también sin conexión. RutaUdeA reúne todo eso en una app móvil con su propia analítica de progreso.",
+    solution: [
+      "App nativa en Kotlin con Jetpack Compose y arquitectura MVVM, con capas separadas de interfaz, dominio y datos.",
+      "Banco de 400 preguntas (200 de razonamiento lógico y 200 de lectura crítica, con imágenes y contextos) empaquetado en la app y cargado en Room; la app funciona sin conexión.",
+      "Simulacro completo de 80 preguntas (40 y 40), prueba corta de 20 preguntas, práctica filtrada por área, subtema y dificultad, y un módulo de contenido educativo por componente.",
+      "Panel de progreso con evolución, acierto por subtema, recomendaciones y historial, además de racha diaria de actividad.",
+      "Firebase para autenticación (correo y Google Sign-In) y Firestore para guardar resultados, con estrategia local-first: se guarda primero en el dispositivo y se sincroniza después, con reintentos.",
+      "Sincronización del banco en segundo plano con WorkManager: compara versión y hash de un manifiesto, valida el lote descargado y reemplaza Room de forma atómica.",
+    ],
+    contribution: [
+      "Es el repositorio del equipo y la mayor parte de los commits son míos. Entre ellos están la racha diaria, el rediseño del Home, la encuesta de satisfacción, el registro manual con Google Sign-In y onboarding, el reporte de preguntas inconsistentes y la prueba corta «Pruébate».",
+      "El resto del código es trabajo de mis compañeros; aquí lo presento como proyecto grupal.",
+    ],
+    decisions: [
+      "Local-first y offline-first: la consulta de preguntas va siempre contra Room; Firebase se usa para cuentas, resultados y sincronización.",
+      "Si el lote descargado del banco es inválido, la app conserva la versión anterior; sin manifiesto, usa el banco empaquetado sin mostrar errores.",
+      "Semilla del banco versionada: al cambiar el JSONL, las instalaciones existentes se vuelven a sembrar solas.",
+      "Las pruebas cortas se guardan en colecciones y tablas propias, para no mezclar sus métricas con las de los simulacros completos.",
+      "Las reglas de negocio (selección de preguntas, estratificación por dificultad, analítica y validación del perfil) viven en el dominio como lógica pura y probable.",
+    ],
+    stack: [
+      "Kotlin",
+      "Jetpack Compose",
+      "MVVM",
+      "Room",
+      "Firebase Auth",
+      "Firestore",
+      "WorkManager",
+      "Coil",
+      "Material 3",
+    ],
+    evidence: [
+      "Pruebas unitarias de mapeadores, carga del banco, servicios de dominio y pantallas.",
+      "Diagramas de arquitectura, casos de uso, modelo de datos, navegación, despliegue y secuencia en la carpeta docs.",
+      "Reglas de Firestore e índices versionados en el repositorio y un documento de estado del proyecto actualizado.",
+    ],
+    improvements: [
+      "No hay un pipeline de CI en el repositorio: las pruebas y la compilación se ejecutan a mano.",
+      "No hay una versión instalable ni una demo pública enlazada.",
+    ],
+    repo: "https://github.com/maikol0629/rutaUdea",
+    image: {
+      src: "/projects/rutaudea-arquitectura.webp",
+      alt: "Diagrama de arquitectura de RutaUdeA por capas: interfaz con Compose, ViewModel, dominio, repositorio y fuentes de datos Room, Firestore y Firebase Auth.",
+      caption: "Arquitectura por capas de la app (docs/diagramas del repositorio).",
+      width: 1100,
+      height: 1479,
+    },
+  },
   {
     slug: "parlache-del-dia",
     name: "Parlache del día",
@@ -48,7 +112,7 @@ export const projects: Project[] = [
     kind: "Académico · Proyecto final de Cloud Computing (UdeA)",
     mode: "Individual",
     year: "2026",
-    status: "Desplegado en AWS",
+    status: "Desplegado en AWS · demo en línea",
     problem:
       "El curso pedía diseñar, desplegar y operar una aplicación completa en la nube. Elegí un juego diario de palabras de cinco letras del habla colombiana (el parlache es el argot de Medellín): un problema pequeño, pero con requisitos reales. Todos los jugadores deben ver la misma palabra cada día, debe haber ranking y rachas sin pedir cuentas, y la respuesta no puede poder leerse desde el navegador.",
     solution: [
@@ -170,7 +234,9 @@ export const projects: Project[] = [
     kind: "Académico · Laboratorio de Cloud Computing (UdeA)",
     mode: "Individual",
     year: "2026",
-    status: "Desplegado en AWS",
+    status: "Demo desplegada; sin envío real de correos",
+    demoNote:
+      "En la demo desplegada, Amazon SES quedó en modo de pruebas (sandbox): los correos de entrega no llegan a los destinatarios. El resto del flujo funciona.",
     problem:
       "Quería resolver un caso donde el sistema debe actuar por ausencia, no por una acción del usuario: un mensaje que llega a su destinatario únicamente si el dueño deja de confirmar actividad dentro de un intervalo (el patrón dead man's switch).",
     solution: [
@@ -201,10 +267,11 @@ export const projects: Project[] = [
     evidence: [
       "Pruebas de la validación y de los handlers con DynamoDB simulado (moto).",
       "Colección de Postman y documento técnico en el repositorio.",
-      "Demo del frontend publicada.",
+      "Demo del frontend publicada en S3.",
     ],
     improvements: [
       "La API no autentica a los usuarios ni verifica quién es el dueño de cada cápsula. Agregar un autorizador (por ejemplo Cognito) es el siguiente paso natural.",
+      "Amazon SES sigue en modo de pruebas en la demo: para enviar a destinatarios reales hay que pedir la salida del sandbox y verificar el dominio o remitente.",
       "Hay una sola región y una sola tabla; no se contempló recuperación ante desastres.",
     ],
     repo: "https://github.com/SamuelPuerta/cronos",
@@ -442,6 +509,7 @@ export const skillAreas: SkillArea[] = [
     description: "Lenguajes con los que he construido proyectos completos.",
     skills: [
       { name: "Java", usedIn: ["CITASalud", "Pruebas Screenplay"] },
+      { name: "Kotlin y Jetpack Compose", usedIn: ["RutaUdeA"] },
       { name: "Python", usedIn: ["Parlache", "Cronos", "TriageFlow", "Saber Pro"] },
       { name: "C", usedIn: ["Servidor web concurrente", "Sincronización"], note: "académico" },
       { name: "Go", usedIn: ["Sincronización"], note: "académico, nivel introductorio" },
@@ -456,6 +524,7 @@ export const skillAreas: SkillArea[] = [
       { name: "FastAPI", usedIn: ["TriageFlow", "Transcription Service"] },
       { name: "REST y OpenAPI", usedIn: ["CITASalud", "TriageFlow", "Cronos"] },
       { name: "JWT y roles", usedIn: ["CITASalud"] },
+      { name: "Firebase Auth y arquitectura MVVM", usedIn: ["RutaUdeA"] },
       { name: "Arquitectura hexagonal", usedIn: ["CITASalud"] },
     ],
   },
@@ -466,6 +535,7 @@ export const skillAreas: SkillArea[] = [
       { name: "PostgreSQL y Flyway", usedIn: ["CITASalud"] },
       { name: "DynamoDB", usedIn: ["Parlache", "Cronos"] },
       { name: "MongoDB", usedIn: ["Transcription Service"], note: "uso parcial" },
+      { name: "Room (SQLite) y Firestore", usedIn: ["RutaUdeA"] },
       { name: "Redis", usedIn: ["Asistente de WhatsApp (CENTIR)"] },
     ],
   },

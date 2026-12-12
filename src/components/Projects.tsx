@@ -1,102 +1,198 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, GitBranch, Info, Play } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
-import { ModeBadge, Tag } from "./Tag";
-import { otherProjects, projects } from "@/lib/data";
+import { LiveBadge, ModeBadge, Tag } from "./Tag";
+import { otherProjects, projects, type Project } from "@/lib/data";
+
+function WindowBar({ path, status }: { path: string; status: string }) {
+  return (
+    <div className="flex items-center gap-3 border-b border-line/70 px-5 py-3">
+      <span aria-hidden="true" className="flex gap-1.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
+      </span>
+      <span className="truncate font-mono text-xs text-subtle">{path}</span>
+      <span className="ml-auto hidden truncate font-mono text-[11px] text-subtle sm:block">
+        {status}
+      </span>
+    </div>
+  );
+}
+
+function ProjectCard({
+  p,
+  index,
+  large,
+}: {
+  p: Project;
+  index: number;
+  large: boolean;
+}) {
+  const flip = large && index % 2 === 1;
+  return (
+    <li
+      data-reveal
+      style={{ "--d": `${(index % 2) * 120}ms` } as React.CSSProperties}
+      className={large ? "lg:col-span-2" : ""}
+    >
+      <article data-tilt className="glass group h-full">
+        <WindowBar path={`~/proyectos/${p.slug}`} status={p.status} />
+        <div className={large ? "grid lg:grid-cols-[1.15fr_0.85fr]" : ""}>
+          <div className={`p-6 sm:p-9 ${flip ? "lg:order-2" : ""}`}>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-sm text-accent">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <ModeBadge mode={p.mode} />
+              {p.platform && <Tag>{p.platform}</Tag>}
+              {p.demo && <LiveBadge>Demo en línea</LiveBadge>}
+            </div>
+
+            <h3 className="title-xl mt-4 text-[clamp(1.9rem,3.4vw,3.2rem)] text-fg">
+              <Link
+                href={`/proyectos/${p.slug}`}
+                className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-offset-8"
+              >
+                {p.name}
+              </Link>
+            </h3>
+            <p className="mt-2 font-mono text-xs text-subtle">
+              {p.kind} · {p.year}
+            </p>
+            <p className="mt-5 text-lg leading-relaxed text-fg">{p.tagline}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              <span className="font-semibold text-fg">Mi parte: </span>
+              {p.contribution[0]}
+            </p>
+
+            {p.demoNote && (
+              <p className="mt-4 flex gap-2 rounded-xl border border-line bg-black/10 p-3 text-xs leading-relaxed text-muted">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />
+                {p.demoNote}
+              </p>
+            )}
+
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {p.stack.slice(0, large ? 8 : 6).map((t) => (
+                <li key={t}>
+                  <Tag>{t}</Tag>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3 text-sm">
+              <span className="inline-flex items-center gap-1 font-semibold text-accent">
+                Ver detalle
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+              {p.demo && (
+                <a
+                  href={p.demo.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-accent-2/60 px-4 py-1.5 text-accent-2 transition-colors hover:bg-accent-2/10"
+                >
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  {p.demo.label}
+                </a>
+              )}
+              <a
+                href={p.repo}
+                target="_blank"
+                rel="noreferrer"
+                className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-subtle px-4 py-1.5 text-muted transition-colors hover:border-accent hover:text-accent"
+              >
+                <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+                Código
+              </a>
+            </div>
+          </div>
+
+          {large && p.image && (
+            <div
+              className={`relative min-h-[280px] overflow-hidden border-t border-line/70 lg:min-h-full lg:border-t-0 ${
+                flip ? "lg:order-1 lg:border-r" : "lg:border-l"
+              } ${p.slug === "rutaudea" ? "bg-[#f4f4f2]" : "bg-[#111]"}`}
+            >
+              <Image
+                src={p.image.src}
+                alt={p.image.alt}
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className={`transition-transform duration-700 group-hover:scale-[1.04] ${
+                  p.slug === "rutaudea" ? "object-contain p-4" : "object-cover"
+                }`}
+              />
+              <div aria-hidden="true" className="sheen pointer-events-none absolute inset-0" />
+            </div>
+          )}
+        </div>
+      </article>
+    </li>
+  );
+}
 
 export function Projects() {
   return (
     <section
       id="proyectos"
       aria-labelledby="proyectos-titulo"
-      className="mx-auto max-w-6xl px-5 py-16 sm:px-8"
+      className="mx-auto max-w-[1400px] px-5 py-24 sm:px-10"
     >
       <SectionHeading
         index="03"
         id="proyectos-titulo"
+        path="~/proyectos"
         title="Proyectos"
-        intro="Cinco proyectos explicados con su contexto, mi contribución y sus límites. Todos son académicos; cada uno indica si fue individual o en equipo."
+        intro="Seis proyectos explicados con su contexto, mi contribución y sus límites. Todos son académicos; cada uno indica si fue individual o en equipo, y dos tienen demo en línea."
       />
 
-      <ol className="space-y-6">
+      <ol className="grid gap-6 lg:grid-cols-2">
         {projects.map((p, i) => (
-          <li key={p.slug}>
-            <article className="group relative grid gap-6 border border-line bg-surface p-6 transition-colors hover:border-accent sm:p-8 lg:grid-cols-[220px_1fr] lg:gap-10">
-              <div className="space-y-3">
-                <p className="font-mono text-xs text-subtle">
-                  {String(i + 1).padStart(2, "0")} · {p.year}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <ModeBadge mode={p.mode} />
-                </div>
-                <p className="text-sm leading-relaxed text-muted">{p.kind}</p>
-                <p className="font-mono text-xs text-subtle">{p.status}</p>
-              </div>
-
-              <div>
-                <h3 className="font-serif text-2xl tracking-tight text-fg">
-                  <Link
-                    href={`/proyectos/${p.slug}`}
-                    className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-offset-8"
-                  >
-                    {p.name}
-                  </Link>
-                </h3>
-                <p className="mt-3 max-w-2xl leading-relaxed text-fg">
-                  {p.tagline}
-                </p>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-                  <span className="text-fg">Mi parte: </span>
-                  {p.contribution[0]}
-                </p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {p.stack.slice(0, 6).map((t) => (
-                    <li key={t}>
-                      <Tag>{t}</Tag>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-5 inline-flex items-center gap-1 text-sm text-accent">
-                  Ver detalle
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </p>
-              </div>
-            </article>
-          </li>
+          <ProjectCard key={p.slug} p={p} index={i} large={i < 2} />
         ))}
       </ol>
 
-      <h3 className="mt-16 font-mono text-xs uppercase tracking-widest text-subtle">
-        Otros proyectos
+      <h3
+        data-reveal
+        className="mt-24 font-mono text-sm uppercase tracking-widest text-subtle"
+      >
+        <span className="text-accent">$</span> ls ~/otros-proyectos
       </h3>
-      <ul className="mt-4 divide-y divide-line border-y border-line">
-        {otherProjects.map((p) => (
-          <li key={p.name}>
+      <ul className="mt-6 grid gap-4 lg:grid-cols-2">
+        {otherProjects.map((p, i) => (
+          <li
+            key={p.name}
+            data-reveal
+            style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
+          >
             <a
               href={p.href}
               target="_blank"
               rel="noreferrer"
-              className="group grid gap-2 py-5 transition-colors sm:grid-cols-[240px_1fr_auto] sm:gap-8"
+              className="glass group flex h-full flex-col gap-3 p-6"
             >
-              <div>
-                <p className="text-fg transition-colors group-hover:text-accent">
-                  {p.name}
-                </p>
-                <p className="mt-1 font-mono text-[11px] text-subtle">
-                  {p.area}
-                </p>
-              </div>
-              <p className="text-sm leading-relaxed text-muted">{p.line}</p>
-              <div className="flex items-start gap-3">
-                <ModeBadge mode={p.mode} />
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="font-mono text-lg font-semibold text-fg transition-colors group-hover:text-accent">
+                    {p.name}
+                  </p>
+                  <p className="mt-1 font-mono text-[11px] text-subtle">{p.area}</p>
+                </div>
                 <ArrowUpRight
-                  className="mt-0.5 h-4 w-4 text-subtle transition-colors group-hover:text-accent"
+                  className="h-5 w-5 shrink-0 text-subtle transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                   aria-hidden="true"
                 />
                 <span className="sr-only">(abre el repositorio en GitHub)</span>
+              </div>
+              <p className="text-sm leading-relaxed text-muted">{p.line}</p>
+              <div className="mt-auto pt-1">
+                <ModeBadge mode={p.mode} />
               </div>
             </a>
           </li>
