@@ -1,4 +1,4 @@
-import { GitBranch, Link2, Mail } from "lucide-react";
+import { Camera, GitBranch, Link2, Mail } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { CopyEmail } from "./CopyEmail";
 import { links } from "@/lib/data";
@@ -6,6 +6,7 @@ import { links } from "@/lib/data";
 const items = [
   { href: links.linkedin, label: "LinkedIn", value: "samuelpuerta-softwaredev", Icon: Link2 },
   { href: links.github, label: "GitHub", value: "SamuelPuerta", Icon: GitBranch },
+  { href: links.instagram, label: "Instagram", value: "samuel.puerta", Icon: Camera },
 ];
 
 export function Contact() {

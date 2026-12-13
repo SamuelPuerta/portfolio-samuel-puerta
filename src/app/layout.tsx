@@ -49,7 +49,7 @@ const personJsonLd = {
   jobTitle: "Estudiante de Ingeniería de Sistemas",
   affiliation: { "@type": "CollegeOrUniversity", name: "Universidad de Antioquia" },
   address: { "@type": "PostalAddress", addressLocality: "Medellín", addressCountry: "CO" },
-  sameAs: [links.github, links.linkedin],
+  sameAs: [links.github, links.linkedin, links.instagram],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

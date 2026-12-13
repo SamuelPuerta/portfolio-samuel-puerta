@@ -66,6 +66,14 @@ export function Experience() {
                 <span className="rounded-full border border-accent/50 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
                   Proyecto aplicado
                 </span>
+                {p.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-full border border-accent-2/50 bg-accent-2/10 px-2.5 py-0.5 font-mono text-[11px] text-accent-2"
+                  >
+                    {t}
+                  </span>
+                ))}
               </div>
               <h4 className="mt-4 font-mono text-2xl font-semibold leading-tight tracking-tight text-fg sm:text-3xl">
                 {p.title}

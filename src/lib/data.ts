@@ -8,6 +8,7 @@ export const siteUrl = "https://samuel-puerta.vercel.app";
 export const links = {
   github: "https://github.com/SamuelPuerta",
   linkedin: "https://www.linkedin.com/in/samuelpuerta-softwaredev/",
+  instagram: "https://www.instagram.com/samuel.puerta",
   email: "puertasamuel04@gmail.com",
 };
 
@@ -320,6 +321,126 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "deteccion-fraude",
+    name: "Detección de fraude financiero",
+    short: "Fraude financiero",
+    tagline:
+      "Análisis completo en notebooks sobre detección de fraude con machine learning: seis modelos, controles de desbalance, reducción de dimensión y protocolo temporal.",
+    kind: "Académico · Proyecto final de Modelos y Simulación II (UdeA)",
+    mode: "En equipo",
+    modeNote: "Equipo de tres; diez de los 34 commits son míos",
+    year: "2026",
+    status: "Finalizado; informe y video entregados",
+    problem:
+      "Predecir si una transacción es fraudulenta es un problema con clases muy desbalanceadas: en el dataset solo 126 de 10.000 transacciones (≈ 1,26 %) son fraude. Con ese desbalance la exactitud no sirve, y el reto es evaluar con rigor qué tan bien se detecta el fraude y cuánto se puede confiar en esa estimación.",
+    solution: [
+      "Siete notebooks ordenados según la guía del curso: descripción del problema y caracterización, estado del arte (5 artículos), modelos, controles y paradigmas, reducción de dimensión, protocolo temporal, y discusión con modelo final.",
+      "Seis modelos supervisados (regresión logística, KNN, Random Forest balanceado, gradient boosting, red neuronal y SVM), contrastados con modelos de una clase (Isolation Forest, LOF, One-Class SVM y Mahalanobis).",
+      "Variables de comportamiento por usuario calculadas solo con transacciones previas, para no filtrar información del futuro.",
+      "Validación cruzada estratificada repetida y validación anidada, con PR-AUC como métrica principal y precisión y recall al revisar el 1 % y el 2 % de las transacciones con mayor puntaje.",
+      "Controles de desbalance (ponderación, submuestreo por árbol y SMOTENC), reducción de dimensión con PCA y UMAP, pruebas de permutación y backtesting mensual.",
+    ],
+    contribution: [
+      "Proyecto en equipo de tres. Según el historial, aparecen a mi nombre la estructura inicial del repositorio y del dataset, el notebook de controles y paradigmas, la maqueta de reducción de dimensión, el protocolo temporal con probabilidades de historial y la limpieza de textos de los notebooks.",
+      "El resto del análisis es de mis compañeros; aquí lo presento como trabajo grupal.",
+    ],
+    decisions: [
+      "PR-AUC como métrica principal en lugar de exactitud o ROC-AUC, por el desbalance.",
+      "Preprocesamiento dentro de cada partición de validación, para evitar fuga de información.",
+      "Intervalos de confianza con la corrección de Nadeau–Bengio y validación anidada, para no sobreestimar el desempeño.",
+      "Documentar el techo de desempeño en lugar de forzar un resultado: el análisis explica cómo la estructura de la etiqueta limita lo que cualquier modelo puede lograr con estos datos.",
+    ],
+    stack: [
+      "Python",
+      "pandas",
+      "scikit-learn",
+      "imbalanced-learn",
+      "UMAP",
+      "statsmodels",
+      "Jupyter",
+    ],
+    evidence: [
+      "Siete notebooks ejecutables con resultados guardados y dependencias con versiones exactas en requirements.txt.",
+      "Informe final con plantilla IEEE Transactions y figuras generadas por los propios notebooks.",
+      "Video de presentación de 10 minutos.",
+    ],
+    improvements: [
+      "Los datos son sintéticos y hay solo 126 fraudes: los intervalos de confianza son amplios y los resultados no se pueden extrapolar a un sistema real.",
+      "Es un análisis, no un producto: no hay una API ni un servicio. Desplegar el mejor modelo como microservicio sería el paso siguiente.",
+    ],
+    repo: "https://github.com/SamuelPuerta/FinancialTransactions-FraudDetection-Model",
+    docs: [
+      {
+        href: "https://github.com/SamuelPuerta/FinancialTransactions-FraudDetection-Model/blob/main/Informe%20Final.pdf",
+        label: "Informe final",
+      },
+      { href: "https://youtu.be/Fqi97Smmof4", label: "Video" },
+    ],
+    image: {
+      src: "/projects/fraude-permutacion.webp",
+      alt: "Dos histogramas de pruebas de permutación de la etiqueta: en el primero el valor real de PR-AUC queda muy por encima de la distribución permutada; en el segundo queda dentro de ella.",
+      caption: "Pruebas de permutación de la etiqueta (figura generada por los notebooks del proyecto).",
+      width: 1800,
+      height: 566,
+    },
+  },
+  {
+    slug: "programacion-lineal",
+    name: "Programación lineal paso a paso",
+    short: "Programación lineal",
+    tagline:
+      "Aplicación web que resuelve problemas de programación lineal con Gran M y simplex revisado, y muestra cada iteración con método gráfico y análisis de sensibilidad.",
+    kind: "Académico · Proyecto final de Optimización (UdeA)",
+    mode: "En equipo",
+    modeNote: "Equipo de tres; 19 de los 43 commits son míos",
+    year: "2026",
+    status: "Desplegado en Streamlit Cloud",
+    problem:
+      "El simplex es difícil de aprender en el papel porque el resultado final no muestra cómo se llegó a él. El proyecto pedía una herramienta que, además de resolver, enseñara: qué variable entra, cuál sale, por qué y qué cambia en cada iteración.",
+    solution: [
+      "Motor de optimización propio en Python con dos métodos: Gran M con tablero y simplex revisado con la matriz B⁻¹. Las librerías como SciPy solo se usan en las pruebas, para comparar resultados.",
+      "Todas las cuentas con fracciones exactas y la M tratada como símbolo, de modo que la app muestra 2/5 y no 0,4000001.",
+      "Entrada del problema como texto o en una tabla, con validación (hasta 15 variables y 15 restricciones, con ≤, ≥ o =).",
+      "Paso a paso con la justificación de cada decisión, método gráfico para dos variables, análisis de sensibilidad (precios sombra, costos reducidos y rangos) y mensajes claros para problemas infactibles, no acotados, con óptimos múltiples o degenerados.",
+      "Modo «Pon a prueba» para practicar, comparación entre los dos métodos y exportación del paso a paso a PDF.",
+    ],
+    contribution: [
+      "Según el historial, aparecen a mi nombre el modelo del problema y su validación, el método de la Gran M, la sensibilidad, el método gráfico, la exportación a PDF, la interfaz en Streamlit, la suite de pruebas, la revisión del motor (corrección de óptimos múltiples), el despliegue y el video de demostración.",
+      "El resto del trabajo es del equipo.",
+    ],
+    decisions: [
+      "Fracciones exactas y M simbólica en lugar de decimales, para que cada paso se pueda verificar a mano.",
+      "Los dos métodos comparten las reglas para elegir la variable que entra y la que sale, y una prueba comprueba que recorren las mismas bases.",
+      "Colores de los dos temas definidos como variables, con contraste mínimo de 7:1 en las celdas resaltadas y etiquetas (↓ entra, ← sale) para no depender solo del color.",
+      "Resultados guardados en memoria: navegar por las iteraciones no vuelve a resolver el problema.",
+    ],
+    stack: ["Python", "Streamlit", "Plotly", "pandas", "fpdf2", "SciPy y pytest (pruebas)"],
+    evidence: [
+      "75 pruebas automáticas: los siete problemas del enunciado, cientos de problemas aleatorios comparados con SciPy, la sensibilidad y los casos especiales.",
+      "Manual de usuario en PDF con capturas y video de demostración.",
+      "Aplicación desplegada y abierta al público.",
+    ],
+    improvements: [
+      "El límite es de 15 variables y 15 restricciones; con aritmética exacta, los problemas grandes serían lentos.",
+      "No hay un pipeline de CI en el repositorio: las pruebas se ejecutan a mano.",
+    ],
+    repo: "https://github.com/SamuelPuerta/Programacion-Lineal-Optimizacion",
+    demo: {
+      href: "https://programacion-lineal-optimizacion.streamlit.app/",
+      label: "Abrir la app",
+    },
+    docs: [
+      {
+        href: "https://github.com/SamuelPuerta/Programacion-Lineal-Optimizacion/blob/main/manual/manual_usuario.pdf",
+        label: "Manual de usuario",
+      },
+      {
+        href: "https://drive.google.com/file/d/1OJ7qF6qyzqNoe1jCl3MMPTsf7V7-yneK/view?usp=sharing",
+        label: "Video de demostración",
+      },
+    ],
+  },
+  {
     slug: "triageflow",
     name: "TriageFlow ML-Engine",
     short: "TriageFlow",
@@ -406,24 +527,19 @@ export type OtherProject = {
   name: string;
   line: string;
   href: string;
+  demo?: boolean;
   area: string;
   mode: Mode;
 };
 
 export const otherProjects: OtherProject[] = [
   {
-    name: "Detección de fraude financiero",
-    line: "Comparación de regresión logística, KNN, Random Forest, MLP y SVM sobre un dataset sintético con ~1,3 % de fraudes, con validación cruzada estratificada y PR-AUC como métrica principal.",
-    href: "https://github.com/SamuelPuerta/FinancialTransactions-FraudDetection-Model",
-    area: "Datos y ML · Modelos y Simulación II",
-    mode: "En equipo",
-  },
-  {
-    name: "Programación lineal: Gran M y simplex revisado",
-    line: "Aplicación en Streamlit que resuelve problemas de programación lineal y muestra cada iteración. Los dos métodos están implementados por el equipo con fracciones exactas.",
-    href: "https://github.com/SamuelPuerta/Programacion-Lineal-Optimizacion",
-    area: "Algoritmos · Optimización",
-    mode: "En equipo",
+    name: "Buscaminas en AWS",
+    line: "Juego de buscaminas publicado como sitio estático en un bucket de Amazon S3. No hay repositorio: el código vive directamente en el bucket.",
+    href: "https://buscaminas-samuel-puerta-lab2.s3.us-east-2.amazonaws.com/Buscaminas/index.html",
+    demo: true,
+    area: "Cloud Computing · Laboratorio 2",
+    mode: "Individual",
   },
   {
     name: "Modelos de IA para Saber Pro",
@@ -481,9 +597,9 @@ export type ExperienceItem = {
 export const experience: ExperienceItem[] = [
   {
     role: "Auxiliar de Programación",
-    org: "SIU — Universidad de Antioquia",
+    org: "SIU (Sede de Investigación Universitaria) — Universidad de Antioquia",
     period: "jul. 2025 — actualidad",
-    detail: "Apoyo al desarrollo de software en el equipo del SIU.",
+    detail: "Apoyo al desarrollo de software en el equipo de la Sede de Investigación Universitaria.",
   },
   {
     role: "Técnico de sistemas (independiente)",
@@ -495,18 +611,27 @@ export const experience: ExperienceItem[] = [
 export const appliedProject = {
   title: "Módulo de agendamiento médico y asistente por WhatsApp",
   org: "CENTIR del Sur (IPS)",
-  period: "Semestre 2026-1 · aproximadamente seis meses",
+  period: "Semestre 2026-1 · seis meses",
+  tags: ["En producción", "Remunerado"],
   nature:
-    "Proyecto aplicado a una organización real, realizado durante la carrera. No fue un cargo ni un empleo, y es distinto de CITASalud, que es un proyecto académico.",
+    "Proyecto académico de seis meses con un cliente real, remunerado, en el que fui parte del equipo de desarrollo. Es un proyecto aparte de CITASalud.",
   summary:
     "Formó parte de la renovación tecnológica de la IPS. El problema se identificó en reuniones con el cliente.",
   points: [
-    "Desarrollé el backend del módulo de agendamiento y un panel para que el personal gestione las citas internamente.",
+    "Como integrante del equipo de desarrollo, construí el backend del módulo de agendamiento y un panel para que el personal gestione las citas internamente.",
     "Construí con n8n un flujo de asistente virtual por WhatsApp para descongestionar ese canal, con una máquina de estados para la conversación y sesiones en Redis.",
-    "El flujo evolucionó por versiones, de la 3.8 a la 5.0.",
+    "El módulo se integró con los módulos de facturación electrónica, historia clínica y admisiones de la IPS.",
+    "El producto se llevó a producción, desplegado en los servidores propios (onsite) de la IPS.",
   ],
-  stack: ["n8n", "WhatsApp", "Redis", "Backend", "Panel de administración"],
-  note: "El código del backend y de los flujos no está en mis repositorios públicos.",
+  stack: [
+    "n8n",
+    "WhatsApp",
+    "Redis",
+    "Backend",
+    "Panel de administración",
+    "Despliegue onsite",
+  ],
+  note: "El código está en una organización privada de GitHub, por eso no hay repositorio público.",
 };
 
 /* ───────────── Formación ───────────── */
@@ -543,7 +668,7 @@ export const skillAreas: SkillArea[] = [
     skills: [
       { name: "Java", usedIn: ["CITASalud", "Pruebas Screenplay"] },
       { name: "Kotlin y Jetpack Compose", usedIn: ["RutaUdeA"] },
-      { name: "Python", usedIn: ["Parlache", "Cronos", "TriageFlow", "Saber Pro"] },
+      { name: "Python", usedIn: ["Parlache", "Cronos", "TriageFlow", "Programación lineal", "Fraude financiero"] },
       { name: "C", usedIn: ["Servidor web concurrente", "Sincronización"], note: "académico" },
       { name: "Go", usedIn: ["Sincronización"], note: "académico, nivel introductorio" },
       { name: "Bash", usedIn: ["Monitor del sistema"] },
@@ -590,6 +715,7 @@ export const skillAreas: SkillArea[] = [
       { name: "XGBoost y Optuna", usedIn: ["Saber Pro"] },
       { name: "Validación para clases desbalanceadas", usedIn: ["Fraude financiero"] },
       { name: "Modelo como servicio", usedIn: ["TriageFlow"] },
+      { name: "Optimización: Gran M y simplex revisado", usedIn: ["Programación lineal"] },
     ],
   },
   {

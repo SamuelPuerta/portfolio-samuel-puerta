@@ -15,7 +15,7 @@ const phrases = [
 const facts: [string, string][] = [
   ["nombre", "Samuel Puerta Patiño"],
   ["formación", "Ing. de Sistemas · UdeA (etapa final)"],
-  ["trabajo", "Auxiliar de Programación · SIU-UdeA"],
+  ["trabajo", "Auxiliar de Programación · SIU, UdeA"],
   ["ubicación", "Medellín, Colombia"],
 ];
 

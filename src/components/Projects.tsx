@@ -172,7 +172,7 @@ export function Projects() {
         id="proyectos-titulo"
         path="~/proyectos"
         title="Proyectos"
-        intro="Seis proyectos explicados con su contexto, mi contribución y sus límites. Todos son académicos; cada uno indica si fue individual o en equipo, y dos tienen demo en línea."
+        intro="Ocho proyectos explicados con su contexto, mi contribución y sus límites. Todos son académicos; cada uno indica si fue individual o en equipo, y tres tienen demo en línea."
       />
 
       <ol className="grid gap-6 lg:grid-cols-2">
@@ -211,11 +211,12 @@ export function Projects() {
                   className="h-5 w-5 shrink-0 text-subtle transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                   aria-hidden="true"
                 />
-                <span className="sr-only">(abre el repositorio en GitHub)</span>
+                <span className="sr-only">{p.demo ? "(abre la demo)" : "(abre el repositorio en GitHub)"}</span>
               </div>
               <p className="text-sm leading-relaxed text-muted">{p.line}</p>
-              <div className="mt-auto pt-1">
+              <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
                 <ModeBadge mode={p.mode} />
+                {p.demo && <LiveBadge>Demo en línea</LiveBadge>}
               </div>
             </a>
           </li>

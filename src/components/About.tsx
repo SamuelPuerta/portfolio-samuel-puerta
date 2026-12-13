@@ -37,7 +37,7 @@ export function About() {
       >
         Estudio Ingeniería de Sistemas en la Universidad de Antioquia, en la
         etapa final de la carrera. Desde julio de 2025 trabajo como auxiliar de
-        programación en el SIU. Antes trabajé cuatro años como técnico de
+        programación en el SIU (Sede de Investigación Universitaria) de la UdeA. Antes trabajé cuatro años como técnico de
         sistemas independiente (2020–2024).
       </p>
       <div className="mt-12 grid gap-5 md:grid-cols-3">
