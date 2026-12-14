@@ -1,155 +1,249 @@
-import {
-  ServerCog,
-  BrainCircuit,
-  ShieldCheck,
-  Landmark,
-  FileAudio,
-  ActivitySquare,
-  Network,
-  GitFork,
-  Grid3x3,
-  Video,
-  ArrowUpRight,
-  Tag,
-} from "lucide-react";
-import { SectionHeader, Prompt } from "./SectionHeader";
-import { projects, categoryLabels, type Project } from "@/lib/data";
-import { Reveal } from "./Reveal";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, GitBranch, Info, Play } from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
+import { LiveBadge, ModeBadge, Tag } from "./Tag";
+import { projectPath, type Locale } from "@/lib/i18n";
+import type { Project, SiteContent, UiCopy } from "@/lib/i18n/types";
 
-const statusColor: Record<string, string> = {
-  activo: "text-accent-green border-accent-green/40",
-  estable: "text-accent-purple border-accent-purple/40",
-  archivado: "text-muted border-border",
-};
-
-const dotColor: Record<string, string> = {
-  activo: "bg-accent-green",
-  estable: "bg-accent-purple",
-  archivado: "bg-border",
-};
-
-const icons: Record<string, typeof ServerCog> = {
-  citasalud: ServerCog,
-  "saber-pro": BrainCircuit,
-  "paycore-screenplay": ShieldCheck,
-  "screenplay-bank": Landmark,
-  "transcription-service": FileAudio,
-  sysmonitor: ActivitySquare,
-  "concurrency-webserver": Network,
-  "synchronization-mechanisms": GitFork,
-  "matrix-multiplication": Grid3x3,
-  "cctv-sockets": Video,
-};
-
-function ProjectCard({ project }: { project: Project }) {
-  const Icon = icons[project.slug] ?? ServerCog;
+function WindowBar({ path, status }: { path: string; status: string }) {
   return (
-    <a
-      href={project.href}
-      target="_blank"
-      rel="noreferrer"
-      className="group flex h-full flex-col border border-border bg-surface/40 transition-colors hover:border-accent-green/60 hover:bg-surface"
-    >
-      <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-        <div className="flex items-center gap-2">
-          <span className={`h-1.5 w-1.5 rounded-full ${dotColor[project.status]}`} />
-          <span
-            className={`border px-1.5 py-0.5 text-[10px] uppercase tracking-wide ${statusColor[project.status]}`}
-          >
-            {project.status}
-          </span>
-        </div>
-        <ArrowUpRight className="h-4 w-4 text-muted transition-colors group-hover:text-accent-green" />
-      </div>
-
-      <div className="flex flex-1 flex-col px-4 py-4">
-        <div className="flex items-start justify-between gap-3">
-          <Icon className="h-5 w-5 text-accent-green-dim" />
-          <span className="flex items-center gap-1 text-[10px] uppercase tracking-wide text-muted">
-            <Tag className="h-3 w-3" />
-            {categoryLabels[project.category]}
-          </span>
-        </div>
-        <h3 className="mt-3 text-[15px] text-primary group-hover:text-accent-green">
-          {project.name}
-        </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
-          {project.detail}
-        </p>
-        {project.metric && (
-          <p className="mt-3 text-sm text-accent-green">{project.metric}</p>
-        )}
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <li
-              key={tech}
-              className="border border-border px-2 py-0.5 text-xs text-muted"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </a>
+    <div className="flex items-center gap-3 border-b border-line/70 px-5 py-3">
+      <span aria-hidden="true" className="flex gap-1.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
+      </span>
+      <span className="truncate font-mono text-xs text-subtle">{path}</span>
+      <span className="ml-auto hidden truncate font-mono text-[11px] text-subtle sm:block">
+        {status}
+      </span>
+    </div>
   );
 }
 
-export function Projects() {
-  const featured = projects.filter((p) => p.featured);
-  const others = projects.filter((p) => !p.featured);
+function ProjectCard({
+  p,
+  index,
+  large,
+  locale,
+  ui,
+}: {
+  p: Project;
+  index: number;
+  large: boolean;
+  locale: Locale;
+  ui: UiCopy;
+}) {
+  const flip = large && index % 2 === 1;
+  return (
+    <li
+      data-reveal
+      style={{ "--d": `${(index % 2) * 120}ms` } as React.CSSProperties}
+      className={large ? "lg:col-span-2" : ""}
+    >
+      <article data-tilt className="glass group h-full">
+        <WindowBar path={`~/proyectos/${p.slug}`} status={p.status} />
+        <div className={large ? "grid lg:grid-cols-[1.15fr_0.85fr]" : ""}>
+          <div className={`p-6 sm:p-9 ${flip ? "lg:order-2" : ""}`}>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-sm text-accent">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <ModeBadge label={ui.modes[p.mode]} />
+              {p.platform && <Tag>{p.platform}</Tag>}
+              {p.demo && <LiveBadge>{ui.projects.liveDemo}</LiveBadge>}
+            </div>
+
+            <h3 className="title-xl mt-4 text-[clamp(1.9rem,3.4vw,3.2rem)] text-fg">
+              <Link
+                href={projectPath(locale, p.slug)}
+                className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-offset-8"
+              >
+                {p.name}
+              </Link>
+            </h3>
+            <p className="mt-2 font-mono text-xs text-subtle">
+              {p.kind} · {p.year}
+            </p>
+            <p className="mt-5 text-lg leading-relaxed text-fg">{p.tagline}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              <span className="font-semibold text-fg">{ui.projects.myPart}</span>
+              {p.contribution[0]}
+            </p>
+
+            {p.demoNote && (
+              <p className="mt-4 flex gap-2 rounded-xl border border-line bg-black/10 p-3 text-xs leading-relaxed text-muted">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-2" aria-hidden="true" />
+                {p.demoNote}
+              </p>
+            )}
+
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {p.stack.slice(0, large ? 8 : 6).map((t) => (
+                <li key={t}>
+                  <Tag>{t}</Tag>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3 text-sm">
+              <span className="inline-flex items-center gap-1 font-semibold text-accent">
+                {ui.projects.viewDetail}
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+              {p.demo && (
+                <a
+                  href={p.demo.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-accent-2/60 px-4 py-1.5 text-accent-2 transition-colors hover:bg-accent-2/10"
+                >
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  {p.demo.label}
+                </a>
+              )}
+              <a
+                href={p.repo}
+                target="_blank"
+                rel="noreferrer"
+                className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-subtle px-4 py-1.5 text-muted transition-colors hover:border-accent hover:text-accent"
+              >
+                <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+                {ui.projects.code}
+              </a>
+            </div>
+          </div>
+
+          {large && (p.screenshots?.length || p.image) && (
+            <div
+              className={`relative flex min-h-[320px] items-center justify-center overflow-hidden border-t border-line/70 bg-[radial-gradient(circle_at_50%_45%,var(--glow),transparent_70%)] px-6 py-10 lg:min-h-full lg:border-t-0 ${
+                flip ? "lg:order-1 lg:border-r" : "lg:border-l"
+              }`}
+            >
+              {p.screenshots?.length ? (
+                <div className="flex items-center justify-center gap-4">
+                  {p.screenshots.map((shot, k) => (
+                    <div
+                      key={shot.src}
+                      className={`overflow-hidden rounded-[22px] border border-white/15 bg-black shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)] transition-transform duration-500 group-hover:-translate-y-2 ${
+                        p.screenshots!.length > 1
+                          ? `w-[150px] sm:w-[170px] ${k === 1 ? "mt-10" : ""}`
+                          : "w-[210px] sm:w-[230px]"
+                      }`}
+                      style={{ transitionDelay: `${k * 60}ms` }}
+                    >
+                      <Image
+                        src={shot.src}
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        sizes="230px"
+                        className="h-auto w-full"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <Image
+                  src={p.image!.src}
+                  alt={p.image!.alt}
+                  fill
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              )}
+              <div aria-hidden="true" className="sheen pointer-events-none absolute inset-0" />
+            </div>
+          )}
+        </div>
+      </article>
+    </li>
+  );
+}
+
+export function Projects({
+  content,
+  ui,
+  locale,
+}: {
+  content: SiteContent;
+  ui: UiCopy;
+  locale: Locale;
+}) {
+  const { projects, otherProjects } = content;
 
   return (
     <section
       id="proyectos"
-      className="border-b border-border px-6 py-20 sm:px-10 lg:px-16"
+      aria-labelledby="proyectos-titulo"
+      className="mx-auto max-w-[1400px] px-5 py-24 sm:px-10"
     >
-      <SectionHeader
-        index="04"
-        path="~/proyectos"
-        caption="Proyectos académicos y personales — el código está en GitHub."
+      <SectionHeading
+        index="03"
+        id="proyectos-titulo"
+        path={ui.projects.path}
+        title={ui.projects.title}
+        intro={ui.projects.intro}
       />
-      <Prompt>ls -la ~/proyectos</Prompt>
 
-      <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {featured.map((project, i) => (
-          <Reveal key={project.slug} delay={i * 60}>
-            <ProjectCard project={project} />
-          </Reveal>
+      <ol className="grid gap-6 lg:grid-cols-2">
+        {projects.map((p, i) => (
+          <ProjectCard
+            key={p.slug}
+            p={p}
+            index={i}
+            large={i < 2}
+            locale={locale}
+            ui={ui}
+          />
         ))}
-      </div>
+      </ol>
 
-      {others.length > 0 && (
-        <div className="mt-14">
-          <div className="flex items-center gap-2 text-xs text-muted">
-            <span className="uppercase tracking-widest">otros proyectos</span>
-            <span className="h-px flex-1 bg-border" />
-          </div>
-          <ul className="mt-4 grid gap-3 md:grid-cols-2">
-            {others.map((project, i) => (
-              <Reveal key={project.slug} delay={i * 40}>
-                <li>
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex items-center justify-between gap-3 border border-border px-4 py-3 transition-colors hover:border-accent-green/50 hover:bg-surface"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate text-sm text-primary group-hover:text-accent-green">
-                        {project.name}
-                      </p>
-                      <p className="mt-0.5 truncate text-xs text-muted">
-                        {project.stack.slice(0, 3).join(" · ")}
-                      </p>
-                    </div>
-                    <GitFork className="h-4 w-4 shrink-0 text-muted group-hover:text-accent-green" />
-                  </a>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      )}
+      <h3
+        data-reveal
+        className="mt-24 font-mono text-sm uppercase tracking-widest text-subtle"
+      >
+        <span className="text-accent">$</span> {ui.projects.otherHeading}
+      </h3>
+      <ul className="mt-6 grid gap-4 lg:grid-cols-2">
+        {otherProjects.map((p, i) => (
+          <li
+            key={p.name}
+            data-reveal
+            style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
+          >
+            <a
+              href={p.href}
+              target="_blank"
+              rel="noreferrer"
+              className="glass group flex h-full flex-col gap-3 p-6"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="font-mono text-lg font-semibold text-fg transition-colors group-hover:text-accent">
+                    {p.name}
+                  </p>
+                  <p className="mt-1 font-mono text-[11px] text-subtle">{p.area}</p>
+                </div>
+                <ArrowUpRight
+                  className="h-5 w-5 shrink-0 text-subtle transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                  aria-hidden="true"
+                />
+                <span className="sr-only">{p.demo ? ui.projects.opensDemo : ui.projects.opensRepo}</span>
+              </div>
+              <p className="text-sm leading-relaxed text-muted">{p.line}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+                <ModeBadge label={ui.modes[p.mode]} />
+                {p.demo && <LiveBadge>{ui.projects.liveDemo}</LiveBadge>}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

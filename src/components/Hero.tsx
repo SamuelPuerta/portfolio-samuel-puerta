@@ -1,101 +1,146 @@
-import { MatrixRain } from "./MatrixRain";
-import { PhotoFrame } from "./PhotoFrame";
-import { links } from "@/lib/data";
+import Image from "next/image";
+import { ArrowDown, ArrowRight, GitBranch } from "lucide-react";
+import type { UiCopy } from "@/lib/i18n/types";
+import { links } from "@/lib/site";
+import { Typewriter } from "./Typewriter";
 
-const stats: [string, string][] = [
-  ["role", "Software Developer · Backend"],
-  ["degree", "Ingeniería de Sistemas — 9° sem. · UdeA"],
-  ["work", "Auxiliar de Programación · SIU-UdeA"],
-  ["locale", "es_CO — Medellín, Colombia"],
-];
-
-export function Hero() {
+export function Hero({ ui }: { ui: UiCopy }) {
+  const { hero } = ui;
   return (
-    <div
-      id="top"
-      className="relative overflow-hidden border-b border-border px-6 pb-14 pt-14 sm:px-10 lg:px-16 lg:pb-16 lg:pt-16"
+    <section
+      aria-labelledby="titulo"
+      className="mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-center px-5 pb-16 pt-32 sm:px-10"
     >
-      <div className="pointer-events-none absolute inset-0">
-        <MatrixRain />
-      </div>
-
-      <div className="relative flex flex-col gap-10 lg:grid lg:grid-cols-[280px_1fr] lg:items-center lg:gap-14">
-        <PhotoFrame size="lg" className="order-1 mx-auto lg:mx-0" />
-
-        <div className="order-2 min-w-0">
-          <p className="boot-line text-sm text-accent-green [animation-delay:0ms]">
-            <span className="text-muted">$</span> whoami
+      <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_440px] xl:gap-20">
+        <div>
+          <p
+            data-reveal
+            className="font-mono text-sm text-accent sm:text-base"
+          >
+            <span className="text-subtle">samuel@udea:~$</span> {hero.whoami}
+            <span className="sr-only">{hero.srName}</span>
           </p>
 
           <h1
-            className="boot-line glow-green mt-3 text-4xl font-medium leading-tight text-primary sm:text-5xl"
-            style={{ animationDelay: "90ms" }}
+            id="titulo"
+            data-reveal
+            style={{ "--d": "120ms" } as React.CSSProperties}
+            className="title-xl mt-5 text-[clamp(2.6rem,5.4vw,5rem)]"
           >
-            Samuel Puerta
+            {hero.title}
+            <br />
+            <span className="text-accent">{hero.titleAccent}</span>
           </h1>
 
           <p
-            className="boot-line mt-3 text-xl text-accent-green sm:text-2xl"
-            style={{ animationDelay: "180ms" }}
+            data-reveal
+            style={{ "--d": "240ms" } as React.CSSProperties}
+            className="mt-6 min-h-[2rem] font-mono text-lg text-fg sm:text-2xl"
           >
-            Software Developer · Backend
+            <span className="text-accent">›</span>{" "}
+            <Typewriter phrases={hero.phrases} />
           </p>
 
           <p
-            className="boot-line mt-2 text-sm text-muted"
-            style={{ animationDelay: "260ms" }}
+            data-reveal
+            style={{ "--d": "340ms" } as React.CSSProperties}
+            className="mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl"
           >
-            Estudiante de Ingeniería de Sistemas — UdeA · 9.º semestre
-          </p>
-
-          <dl className="mt-6 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-            {stats.map(([key, value], i) => (
-              <div
-                key={key}
-                className="boot-line flex flex-wrap gap-x-3 text-[15px]"
-                style={{ animationDelay: `${(i + 3) * 80}ms` }}
-              >
-                <dt className="w-16 shrink-0 text-accent-purple">{key}:</dt>
-                <dd className="text-muted">{value}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <p
-            className="boot-line mt-6 max-w-xl text-base leading-relaxed text-primary sm:text-lg"
-            style={{ animationDelay: "620ms" }}
-          >
-            Desarrollo software backend con Java/Spring Boot y Python, con
-            experiencia práctica en automatización, testing y desarrollo de APIs.
+            {hero.intro}
           </p>
 
           <div
-            className="boot-line mt-7 flex flex-wrap gap-3 text-sm"
-            style={{ animationDelay: "760ms" }}
+            data-reveal
+            style={{ "--d": "440ms" } as React.CSSProperties}
+            className="mt-10 flex flex-wrap gap-3 text-base"
           >
             <a
               href="#proyectos"
-              className="border border-accent-green px-5 py-2.5 text-accent-green hover:bg-accent-green hover:text-base transition-colors"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-accent px-7 py-3.5 font-semibold text-accent-fg shadow-[0_0_40px_-8px_var(--accent)] transition-transform hover:-translate-y-0.5"
             >
-              ver proyectos
-            </a>
-            <a
-              href="#contacto"
-              className="border border-accent-purple px-5 py-2.5 text-accent-purple hover:bg-accent-purple hover:text-base transition-colors"
-            >
-              contactarme
+              {hero.viewProjects}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </a>
             <a
               href={links.github}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 border border-border px-5 py-2.5 text-primary hover:border-accent-green hover:text-accent-green transition-colors"
+              className="glass !rounded-full inline-flex items-center gap-2 px-7 py-3.5 text-fg"
             >
-              github
+              <GitBranch className="h-4 w-4" aria-hidden="true" />
+              GitHub
+            </a>
+            <a
+              href="#contacto"
+              className="glass !rounded-full inline-flex items-center px-7 py-3.5 text-fg"
+            >
+              {hero.contact}
             </a>
           </div>
+
+          <dl
+            data-reveal
+            style={{ "--d": "540ms" } as React.CSSProperties}
+            className="mt-12 grid max-w-2xl gap-x-8 gap-y-2 font-mono text-sm sm:grid-cols-1"
+          >
+            {hero.facts.map(([k, v]) => (
+              <div key={k} className="flex flex-col sm:flex-row sm:gap-x-3">
+                <dt className="shrink-0 text-accent sm:w-24">{k}:</dt>
+                <dd className="text-muted">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
+
+        <figure
+          data-reveal
+          style={{ "--d": "300ms" } as React.CSSProperties}
+          className="relative order-first mx-auto w-full max-w-[250px] sm:max-w-[320px] lg:order-last lg:max-w-[440px]"
+        >
+          <div className="glass !rounded-[28px] p-3" data-tilt>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[20px]">
+              <Image
+                src="/profile.jpeg"
+                alt={hero.portraitAlt}
+                fill
+                sizes="(min-width: 1024px) 440px, 320px"
+                priority
+                className="object-cover object-top"
+              />
+              <div aria-hidden="true" className="scanlines pointer-events-none absolute inset-0" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 p-4 font-mono text-xs text-white/90">
+                <span className="pulse-dot h-2 w-2 rounded-full bg-[#5fd38d]" aria-hidden="true" />
+                {hero.photoCaption}
+              </div>
+              {["left-3 top-3 border-l-2 border-t-2", "right-3 top-3 border-r-2 border-t-2", "left-3 bottom-3 border-b-2 border-l-2", "right-3 bottom-3 border-b-2 border-r-2"].map((c) => (
+                <span key={c} aria-hidden="true" className={`absolute h-5 w-5 border-white/70 ${c}`} />
+              ))}
+            </div>
+          </div>
+
+          <span className="glass float-a !rounded-full absolute left-2 top-10 sm:-left-8 sm:top-16 px-4 py-2 font-mono text-xs text-accent">
+            {hero.chips.stack}
+          </span>
+          <span className="glass float-b !rounded-full absolute right-2 top-1/2 sm:-right-6 px-4 py-2 font-mono text-xs text-accent-2">
+            {hero.chips.cloud}
+          </span>
+          <span className="glass float-c !rounded-full absolute left-2 bottom-16 sm:-left-4 sm:bottom-20 px-4 py-2 font-mono text-xs text-fg">
+            {hero.chips.data}
+          </span>
+        </figure>
       </div>
-    </div>
+
+      <a
+        href="#cinta"
+        className="mx-auto mt-14 hidden items-center gap-2 font-mono text-xs text-subtle transition-colors hover:text-accent sm:inline-flex"
+      >
+        <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
+        {hero.scroll}
+      </a>
+    </section>
   );
 }

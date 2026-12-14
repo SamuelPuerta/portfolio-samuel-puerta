@@ -1,71 +1,65 @@
-import { Mail, GitBranch, Link2, FileText } from "lucide-react";
-import { SectionHeader, Prompt } from "./SectionHeader";
-import { links } from "@/lib/data";
-import { MountainSkyline } from "./Decorative";
-import { Reveal } from "./Reveal";
+import { Camera, GitBranch, Link2, Mail } from "lucide-react";
+import { SectionHeading } from "./SectionHeading";
+import { CopyEmail } from "./CopyEmail";
+import type { UiCopy } from "@/lib/i18n/types";
+import { links } from "@/lib/site";
 
-export function Contact() {
+const items = [
+  { href: links.linkedin, label: "LinkedIn", value: "samuelpuerta-softwaredev", Icon: Link2 },
+  { href: links.github, label: "GitHub", value: "SamuelPuerta", Icon: GitBranch },
+  { href: links.instagram, label: "Instagram", value: "samuel.puerta", Icon: Camera },
+];
+
+export function Contact({ ui }: { ui: UiCopy }) {
+  const { contact } = ui;
+
   return (
     <section
       id="contacto"
-      className="relative overflow-hidden bg-surface/30 px-6 py-20 sm:px-10 lg:px-16"
+      aria-labelledby="contacto-titulo"
+      className="mx-auto max-w-[1400px] px-5 pb-28 pt-24 sm:px-10"
     >
-      <SectionHeader
-        index="07"
-        path="~/contact"
-        caption="Hablemos — respondo rápido."
+      <SectionHeading
+        index="06"
+        id="contacto-titulo"
+        path={contact.path}
+        title={contact.title}
+        intro={contact.intro}
       />
-      <Reveal>
-        <Prompt>echo $CONTACTO</Prompt>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary">
-          Si tienes una oportunidad de prácticas, un proyecto interesante o una
-          idea — escríbeme.
+      <div data-reveal className="glass p-8 sm:p-12">
+        <p className="font-mono text-sm text-subtle">
+          <span className="text-accent">$</span> {contact.terminal}
         </p>
-        <div className="mt-8 flex flex-wrap gap-3 text-sm">
+        <a
+          href={`mailto:${links.email}`}
+          className="title-xl mt-4 text-accent block break-all text-[clamp(1.6rem,4.6vw,4rem)] underline-offset-8 hover:underline"
+        >
+          {links.email}
+        </a>
+        <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={`mailto:${links.email}`}
-            className="flex items-center gap-2 border border-accent-green px-5 py-3 text-accent-green hover:bg-accent-green hover:text-base transition-colors"
-            aria-label={`Enviar correo a ${links.email}`}
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-base font-semibold text-accent-fg shadow-[0_0_40px_-10px_var(--accent)] transition-transform hover:-translate-y-0.5"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
-            {links.email}
+            {contact.writeMe}
           </a>
-          <a
-            href={links.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 border border-border px-5 py-3 text-primary hover:border-accent-purple hover:text-accent-purple transition-colors"
-          >
-            <Link2 className="h-4 w-4" aria-hidden="true" />
-            linkedin/in/samuelpuerta-softwaredev
-          </a>
-          <a
-            href={links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 border border-border px-5 py-3 text-primary hover:border-accent-purple hover:text-accent-purple transition-colors"
-          >
-            <GitBranch className="h-4 w-4" aria-hidden="true" />
-            github/SamuelPuerta
-          </a>
-          <a
-            href={links.cv}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-2 border border-accent-purple px-5 py-3 text-accent-purple hover:bg-accent-purple hover:text-base transition-colors"
-          >
-            <FileText className="h-4 w-4" aria-hidden="true" />
-            descargar cv ↓
-          </a>
+          <CopyEmail email={links.email} labels={contact} />
+          {items.map(({ href, label, value, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="glass !rounded-full inline-flex items-center gap-2 px-6 py-3.5 text-base text-fg"
+            >
+              <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
+              <span className="font-mono text-sm text-subtle">{label}</span>
+              {value}
+            </a>
+          ))}
         </div>
-      </Reveal>
-
-      <footer className="relative z-10 mt-24 flex flex-col gap-1 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>Medellín, Colombia · exit 0</p>
-        <p>© {new Date().getFullYear()} Samuel Puerta Patiño</p>
-      </footer>
-
-      <MountainSkyline className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-70 sm:h-36" />
+      </div>
     </section>
   );
 }
