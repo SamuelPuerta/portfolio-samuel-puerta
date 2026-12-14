@@ -35,7 +35,8 @@ Para agregar un proyecto destacado, añade un objeto a `projects` en
 - Español: `/` y `/proyectos/<slug>`.
 - Inglés: `/en` y `/en/projects/<slug>`.
 - El botón compacto `EN`/`ES` de la cabecera cambia de idioma conservando la
-  página y el ancla. Guarda la preferencia en la cookie `locale`.
+  página equivalente y vuelve al inicio de ella (no arrastra anclas de sección).
+  Guarda la preferencia en la cookie `locale`.
 - El español es el idioma inicial. Si la cookie indica inglés, al entrar a `/` se
   redirige a `/en`; una URL explícita siempre manda.
 - `src/proxy.ts` reescribe las URLs españolas a `/es/...` de forma interna y

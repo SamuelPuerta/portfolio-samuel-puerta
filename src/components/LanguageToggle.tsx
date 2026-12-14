@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { toggleLocalePath, type Locale } from "@/lib/i18n";
@@ -14,22 +13,21 @@ export function LanguageToggle({
   labels: UiCopy["locale"];
 }) {
   const pathname = usePathname();
-  const [hash, setHash] = useState("");
   const target: Locale = locale === "en" ? "es" : "en";
   const label = labels.switchTo;
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- conserva el ancla al cambiar de idioma
-    setHash(window.location.hash);
-  }, [pathname]);
 
   function remember() {
     document.cookie = `locale=${target}; path=/; max-age=31536000; samesite=lax`;
   }
 
+  /*
+   * Siempre lleva al inicio de la página equivalente en el otro idioma:
+   * no se conserva el ancla, así el cambio de idioma no "salta" a una
+   * sección que el usuario ya no está viendo.
+   */
   return (
     <Link
-      href={`${toggleLocalePath(pathname, target)}${hash}`}
+      href={toggleLocalePath(pathname, target)}
       onClick={remember}
       aria-label={label}
       title={label}

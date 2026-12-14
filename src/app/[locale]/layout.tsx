@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BackgroundFX } from "@/components/BackgroundFX";
 import { Interactions } from "@/components/Interactions";
+import { ThemeScript } from "@/components/ThemeScript";
 import { getUi, isLocale, homePath, locales } from "@/lib/i18n";
 import { links, siteUrl } from "@/lib/site";
 
@@ -58,10 +59,9 @@ export const viewport: Viewport = {
 };
 
 /*
- * Se ejecuta antes del primer pintado: usa el tema guardado y, si no hay,
- * el oscuro (sin mirar la preferencia del sistema operativo).
+ * El tema y el script anti-parpadeo viven en ThemeScript (inyección solo en
+ * servidor) para no reenviar el <script> al navegar entre idiomas.
  */
-const themeScript = `(function(){var t="dark";try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();`;
 
 export default async function LocaleLayout({
   children,
@@ -95,9 +95,14 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} data-theme="dark" suppressHydrationWarning>
+    <html
+      lang={locale}
+      data-theme="dark"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
