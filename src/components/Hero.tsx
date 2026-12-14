@@ -1,25 +1,11 @@
 import Image from "next/image";
 import { ArrowDown, ArrowRight, GitBranch } from "lucide-react";
-import { links } from "@/lib/data";
+import type { UiCopy } from "@/lib/i18n/types";
+import { links } from "@/lib/site";
 import { Typewriter } from "./Typewriter";
 
-const phrases = [
-  "desarrollo Full Stack",
-  "backend · APIs · bases de datos",
-  "cloud serverless en AWS",
-  "datos e inteligencia artificial",
-  "automatización e integración",
-  "apps móviles con Kotlin",
-];
-
-const facts: [string, string][] = [
-  ["nombre", "Samuel Puerta Patiño"],
-  ["formación", "Ing. de Sistemas · UdeA (etapa final)"],
-  ["trabajo", "Auxiliar de Programación · SIU, UdeA"],
-  ["ubicación", "Medellín, Colombia"],
-];
-
-export function Hero() {
+export function Hero({ ui }: { ui: UiCopy }) {
+  const { hero } = ui;
   return (
     <section
       aria-labelledby="titulo"
@@ -31,8 +17,8 @@ export function Hero() {
             data-reveal
             className="font-mono text-sm text-accent sm:text-base"
           >
-            <span className="text-subtle">samuel@udea:~$</span> whoami
-            <span className="sr-only"> — Samuel Puerta Patiño</span>
+            <span className="text-subtle">samuel@udea:~$</span> {hero.whoami}
+            <span className="sr-only">{hero.srName}</span>
           </p>
 
           <h1
@@ -41,8 +27,9 @@ export function Hero() {
             style={{ "--d": "120ms" } as React.CSSProperties}
             className="title-xl mt-5 text-[clamp(2.6rem,5.4vw,5rem)]"
           >
-            Del código a<br />
-            <span className="text-accent">la solución.</span>
+            {hero.title}
+            <br />
+            <span className="text-accent">{hero.titleAccent}</span>
           </h1>
 
           <p
@@ -51,7 +38,7 @@ export function Hero() {
             className="mt-6 min-h-[2rem] font-mono text-lg text-fg sm:text-2xl"
           >
             <span className="text-accent">›</span>{" "}
-            <Typewriter phrases={phrases} />
+            <Typewriter phrases={hero.phrases} />
           </p>
 
           <p
@@ -59,9 +46,7 @@ export function Hero() {
             style={{ "--d": "340ms" } as React.CSSProperties}
             className="mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl"
           >
-            Construyo tecnología con propósito. Desarrollo software Full Stack y
-            exploro el potencial de los datos y la inteligencia artificial para
-            crear productos tecnológicos útiles, funcionales y bien construidos.
+            {hero.intro}
           </p>
 
           <div
@@ -73,7 +58,7 @@ export function Hero() {
               href="#proyectos"
               className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-accent px-7 py-3.5 font-semibold text-accent-fg shadow-[0_0_40px_-8px_var(--accent)] transition-transform hover:-translate-y-0.5"
             >
-              Ver proyectos
+              {hero.viewProjects}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </a>
             <a
@@ -89,7 +74,7 @@ export function Hero() {
               href="#contacto"
               className="glass !rounded-full inline-flex items-center px-7 py-3.5 text-fg"
             >
-              Contacto
+              {hero.contact}
             </a>
           </div>
 
@@ -98,7 +83,7 @@ export function Hero() {
             style={{ "--d": "540ms" } as React.CSSProperties}
             className="mt-12 grid max-w-2xl gap-x-8 gap-y-2 font-mono text-sm sm:grid-cols-1"
           >
-            {facts.map(([k, v]) => (
+            {hero.facts.map(([k, v]) => (
               <div key={k} className="flex flex-col sm:flex-row sm:gap-x-3">
                 <dt className="shrink-0 text-accent sm:w-24">{k}:</dt>
                 <dd className="text-muted">{v}</dd>
@@ -116,7 +101,7 @@ export function Hero() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[20px]">
               <Image
                 src="/profile.jpeg"
-                alt="Retrato de Samuel Puerta Patiño"
+                alt={hero.portraitAlt}
                 fill
                 sizes="(min-width: 1024px) 440px, 320px"
                 priority
@@ -129,7 +114,7 @@ export function Hero() {
               />
               <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 p-4 font-mono text-xs text-white/90">
                 <span className="pulse-dot h-2 w-2 rounded-full bg-[#5fd38d]" aria-hidden="true" />
-                samuel@udea · Medellín
+                {hero.photoCaption}
               </div>
               {["left-3 top-3 border-l-2 border-t-2", "right-3 top-3 border-r-2 border-t-2", "left-3 bottom-3 border-b-2 border-l-2", "right-3 bottom-3 border-b-2 border-r-2"].map((c) => (
                 <span key={c} aria-hidden="true" className={`absolute h-5 w-5 border-white/70 ${c}`} />
@@ -138,13 +123,13 @@ export function Hero() {
           </div>
 
           <span className="glass float-a !rounded-full absolute left-2 top-10 sm:-left-8 sm:top-16 px-4 py-2 font-mono text-xs text-accent">
-            full stack
+            {hero.chips.stack}
           </span>
           <span className="glass float-b !rounded-full absolute right-2 top-1/2 sm:-right-6 px-4 py-2 font-mono text-xs text-accent-2">
-            cloud
+            {hero.chips.cloud}
           </span>
           <span className="glass float-c !rounded-full absolute left-2 bottom-16 sm:-left-4 sm:bottom-20 px-4 py-2 font-mono text-xs text-fg">
-            datos e IA
+            {hero.chips.data}
           </span>
         </figure>
       </div>
@@ -154,7 +139,7 @@ export function Hero() {
         className="mx-auto mt-14 hidden items-center gap-2 font-mono text-xs text-subtle transition-colors hover:text-accent sm:inline-flex"
       >
         <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
-        desplázate
+        {hero.scroll}
       </a>
     </section>
   );

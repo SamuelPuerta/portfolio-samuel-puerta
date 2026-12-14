@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight, GitBranch, Info, Play } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { LiveBadge, ModeBadge, Tag } from "./Tag";
-import { otherProjects, projects, type Project } from "@/lib/data";
+import { projectPath, type Locale } from "@/lib/i18n";
+import type { Project, SiteContent, UiCopy } from "@/lib/i18n/types";
 
 function WindowBar({ path, status }: { path: string; status: string }) {
   return (
@@ -25,10 +26,14 @@ function ProjectCard({
   p,
   index,
   large,
+  locale,
+  ui,
 }: {
   p: Project;
   index: number;
   large: boolean;
+  locale: Locale;
+  ui: UiCopy;
 }) {
   const flip = large && index % 2 === 1;
   return (
@@ -45,14 +50,14 @@ function ProjectCard({
               <span className="font-mono text-sm text-accent">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <ModeBadge mode={p.mode} />
+              <ModeBadge label={ui.modes[p.mode]} />
               {p.platform && <Tag>{p.platform}</Tag>}
-              {p.demo && <LiveBadge>Demo en línea</LiveBadge>}
+              {p.demo && <LiveBadge>{ui.projects.liveDemo}</LiveBadge>}
             </div>
 
             <h3 className="title-xl mt-4 text-[clamp(1.9rem,3.4vw,3.2rem)] text-fg">
               <Link
-                href={`/proyectos/${p.slug}`}
+                href={projectPath(locale, p.slug)}
                 className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-offset-8"
               >
                 {p.name}
@@ -63,7 +68,7 @@ function ProjectCard({
             </p>
             <p className="mt-5 text-lg leading-relaxed text-fg">{p.tagline}</p>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              <span className="font-semibold text-fg">Mi parte: </span>
+              <span className="font-semibold text-fg">{ui.projects.myPart}</span>
               {p.contribution[0]}
             </p>
 
@@ -84,7 +89,7 @@ function ProjectCard({
 
             <div className="mt-7 flex flex-wrap items-center gap-3 text-sm">
               <span className="inline-flex items-center gap-1 font-semibold text-accent">
-                Ver detalle
+                {ui.projects.viewDetail}
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -108,7 +113,7 @@ function ProjectCard({
                 className="relative z-10 inline-flex items-center gap-1.5 rounded-full border border-subtle px-4 py-1.5 text-muted transition-colors hover:border-accent hover:text-accent"
               >
                 <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
-                Código
+                {ui.projects.code}
               </a>
             </div>
           </div>
@@ -160,7 +165,17 @@ function ProjectCard({
   );
 }
 
-export function Projects() {
+export function Projects({
+  content,
+  ui,
+  locale,
+}: {
+  content: SiteContent;
+  ui: UiCopy;
+  locale: Locale;
+}) {
+  const { projects, otherProjects } = content;
+
   return (
     <section
       id="proyectos"
@@ -170,14 +185,21 @@ export function Projects() {
       <SectionHeading
         index="03"
         id="proyectos-titulo"
-        path="~/proyectos"
-        title="Proyectos"
-        intro="Ocho proyectos explicados con su contexto, mi contribución y sus límites. Todos son académicos; cada uno indica si fue individual o en equipo, y tres tienen demo en línea."
+        path={ui.projects.path}
+        title={ui.projects.title}
+        intro={ui.projects.intro}
       />
 
       <ol className="grid gap-6 lg:grid-cols-2">
         {projects.map((p, i) => (
-          <ProjectCard key={p.slug} p={p} index={i} large={i < 2} />
+          <ProjectCard
+            key={p.slug}
+            p={p}
+            index={i}
+            large={i < 2}
+            locale={locale}
+            ui={ui}
+          />
         ))}
       </ol>
 
@@ -185,7 +207,7 @@ export function Projects() {
         data-reveal
         className="mt-24 font-mono text-sm uppercase tracking-widest text-subtle"
       >
-        <span className="text-accent">$</span> ls ~/otros-proyectos
+        <span className="text-accent">$</span> {ui.projects.otherHeading}
       </h3>
       <ul className="mt-6 grid gap-4 lg:grid-cols-2">
         {otherProjects.map((p, i) => (
@@ -211,12 +233,12 @@ export function Projects() {
                   className="h-5 w-5 shrink-0 text-subtle transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                   aria-hidden="true"
                 />
-                <span className="sr-only">{p.demo ? "(abre la demo)" : "(abre el repositorio en GitHub)"}</span>
+                <span className="sr-only">{p.demo ? ui.projects.opensDemo : ui.projects.opensRepo}</span>
               </div>
               <p className="text-sm leading-relaxed text-muted">{p.line}</p>
               <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
-                <ModeBadge mode={p.mode} />
-                {p.demo && <LiveBadge>Demo en línea</LiveBadge>}
+                <ModeBadge label={ui.modes[p.mode]} />
+                {p.demo && <LiveBadge>{ui.projects.liveDemo}</LiveBadge>}
               </div>
             </a>
           </li>

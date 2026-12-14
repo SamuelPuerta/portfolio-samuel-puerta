@@ -6,10 +6,10 @@ export function Tag({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function ModeBadge({ mode }: { mode: "Individual" | "En equipo" }) {
+export function ModeBadge({ label }: { label: string }) {
   return (
     <span className="inline-block rounded-full border border-accent/50 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
-      {mode}
+      {label}
     </span>
   );
 }

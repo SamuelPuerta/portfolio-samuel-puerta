@@ -8,12 +8,25 @@ import {
   Workflow,
 } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
-import { projects, skillAreas } from "@/lib/data";
+import { projectPath, type Locale } from "@/lib/i18n";
+import type { SiteContent, UiCopy } from "@/lib/i18n/types";
 
-const slugByShort = new Map(projects.map((p) => [p.short, p.slug]));
 const icons = [Code2, Server, Database, Workflow, Brain, Boxes];
 
-export function Skills() {
+export function Skills({
+  content,
+  ui,
+  locale,
+}: {
+  content: SiteContent;
+  ui: UiCopy;
+  locale: Locale;
+}) {
+  const slugByShort = new Map(
+    content.projects.map((p) => [p.short, p.slug]),
+  );
+  const { skillAreas } = content;
+
   return (
     <section
       id="habilidades"
@@ -23,9 +36,9 @@ export function Skills() {
       <SectionHeading
         index="04"
         id="habilidades-titulo"
-        path="~/habilidades"
-        title="Habilidades"
-        intro="Organizadas por área y ligadas a los proyectos donde las usé. Cuando el uso fue puntual o introductorio, lo indico."
+        path={ui.skills.path}
+        title={ui.skills.title}
+        intro={ui.skills.intro}
       />
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {skillAreas.map((area, i) => {
@@ -65,7 +78,7 @@ export function Skills() {
                               {k > 0 && ", "}
                               {slug ? (
                                 <Link
-                                  href={`/proyectos/${slug}`}
+                                  href={projectPath(locale, slug)}
                                   className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
                                 >
                                   {label}

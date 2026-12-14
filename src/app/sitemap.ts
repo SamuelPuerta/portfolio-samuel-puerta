@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
-import { projects, siteUrl } from "@/lib/data";
+import { getContent } from "@/lib/i18n";
+import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const { projects } = getContent("es");
+
   return [
     { url: siteUrl, changeFrequency: "monthly", priority: 1 },
     ...projects.map((p) => ({

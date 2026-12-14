@@ -1,7 +1,8 @@
 import { Camera, GitBranch, Link2, Mail } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
 import { CopyEmail } from "./CopyEmail";
-import { links } from "@/lib/data";
+import type { UiCopy } from "@/lib/i18n/types";
+import { links } from "@/lib/site";
 
 const items = [
   { href: links.linkedin, label: "LinkedIn", value: "samuelpuerta-softwaredev", Icon: Link2 },
@@ -9,7 +10,9 @@ const items = [
   { href: links.instagram, label: "Instagram", value: "samuel.puerta", Icon: Camera },
 ];
 
-export function Contact() {
+export function Contact({ ui }: { ui: UiCopy }) {
+  const { contact } = ui;
+
   return (
     <section
       id="contacto"
@@ -19,13 +22,13 @@ export function Contact() {
       <SectionHeading
         index="06"
         id="contacto-titulo"
-        path="~/contacto"
-        title="¿Hablamos?"
-        intro="Si quieres conversar sobre un proyecto, una colaboración o algo de lo que ves aquí, escríbeme. El correo es el canal más directo."
+        path={contact.path}
+        title={contact.title}
+        intro={contact.intro}
       />
       <div data-reveal className="glass p-8 sm:p-12">
         <p className="font-mono text-sm text-subtle">
-          <span className="text-accent">$</span> mail -s &quot;hola&quot;
+          <span className="text-accent">$</span> {contact.terminal}
         </p>
         <a
           href={`mailto:${links.email}`}
@@ -39,9 +42,9 @@ export function Contact() {
             className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-base font-semibold text-accent-fg shadow-[0_0_40px_-10px_var(--accent)] transition-transform hover:-translate-y-0.5"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
-            Escribirme
+            {contact.writeMe}
           </a>
-          <CopyEmail email={links.email} />
+          <CopyEmail email={links.email} labels={contact} />
           {items.map(({ href, label, value, Icon }) => (
             <a
               key={label}

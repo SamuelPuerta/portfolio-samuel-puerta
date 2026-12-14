@@ -5,11 +5,13 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BackgroundFX } from "@/components/BackgroundFX";
 import { Interactions } from "@/components/Interactions";
-import { links, siteUrl } from "@/lib/data";
+import { getUi } from "@/lib/i18n";
+import { links, siteUrl } from "@/lib/site";
 
-const title = "Samuel Puerta Patiño — Ingeniería de sistemas y desarrollo de software";
-const description =
-  "Estudiante de Ingeniería de Sistemas en etapa final (Universidad de Antioquia) y auxiliar de programación en el SIU. Desarrollo de software Full Stack, backend, automatización e integración de sistemas, datos e inteligencia artificial. Proyectos, decisiones técnicas y código en GitHub.";
+const locale = "es";
+const ui = getUi(locale);
+const title = ui.meta.title;
+const description = ui.meta.description;
 
 export const metadata: Metadata = {
   title: { default: title, template: "%s — Samuel Puerta Patiño" },
@@ -46,7 +48,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Samuel Puerta Patiño",
   url: siteUrl,
-  jobTitle: "Estudiante de Ingeniería de Sistemas",
+  jobTitle: ui.meta.jobTitle,
   affiliation: { "@type": "CollegeOrUniversity", name: "Universidad de Antioquia" },
   address: { "@type": "PostalAddress", addressLocality: "Medellín", addressCountry: "CO" },
   sameAs: [links.github, links.linkedin, links.instagram],
@@ -76,12 +78,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
         >
-          Saltar al contenido
+          {ui.skipToContent}
         </a>
-        <Header />
+        <Header locale={locale} ui={ui} />
         <div className="relative z-10">
           <main id="contenido">{children}</main>
-          <Footer />
+          <Footer ui={ui} />
         </div>
       </body>
     </html>

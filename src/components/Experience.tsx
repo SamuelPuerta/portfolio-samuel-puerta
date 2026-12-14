@@ -1,8 +1,15 @@
 import { SectionHeading } from "./SectionHeading";
-import { appliedProject, experience } from "@/lib/data";
+import type { SiteContent, UiCopy } from "@/lib/i18n/types";
 
-export function Experience() {
-  const p = appliedProject;
+export function Experience({
+  content,
+  ui,
+}: {
+  content: SiteContent;
+  ui: UiCopy;
+}) {
+  const p = content.appliedProject;
+  const { experience } = content;
   return (
     <section
       id="experiencia"
@@ -12,15 +19,15 @@ export function Experience() {
       <SectionHeading
         index="02"
         id="experiencia-titulo"
-        path="~/experiencia"
-        title="Experiencia"
-        intro="Separo la experiencia laboral de los proyectos aplicados y de los académicos, que aparecen más abajo."
+        path={ui.experience.path}
+        title={ui.experience.title}
+        intro={ui.experience.intro}
       />
 
       <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
         <div>
           <h3 data-reveal className="font-mono text-xs uppercase tracking-widest text-subtle">
-            Experiencia laboral
+            {ui.experience.work}
           </h3>
           <ol className="relative mt-6 space-y-5 border-l border-line pl-8">
             <span
@@ -53,7 +60,7 @@ export function Experience() {
 
         <div>
           <h3 data-reveal className="font-mono text-xs uppercase tracking-widest text-subtle">
-            Proyecto aplicado a una organización
+            {ui.experience.applied}
           </h3>
           <article
             data-reveal
@@ -64,7 +71,7 @@ export function Experience() {
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <p className="font-mono text-sm text-muted">{p.period}</p>
                 <span className="rounded-full border border-accent/50 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
-                  Proyecto aplicado
+                  {ui.experience.appliedBadge}
                 </span>
                 {p.tags.map((t) => (
                   <span

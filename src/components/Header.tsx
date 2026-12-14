@@ -4,23 +4,18 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { homePath, type Locale } from "@/lib/i18n";
+import type { UiCopy } from "@/lib/i18n/types";
 import { ThemeToggle } from "./ThemeToggle";
 
-const nav = [
-  { id: "sobre-mi", label: "Sobre mí" },
-  { id: "experiencia", label: "Experiencia" },
-  { id: "proyectos", label: "Proyectos" },
-  { id: "habilidades", label: "Habilidades" },
-  { id: "contacto", label: "Contacto" },
-];
-
-export function Header() {
+export function Header({ locale, ui }: { locale: Locale; ui: UiCopy }) {
+  const nav = ui.nav.items;
   const pathname = usePathname();
   const [active, setActive] = useState<string>("");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== homePath(locale)) return;
     const targets = nav
       .map((n) => document.getElementById(n.id))
       .filter((el): el is HTMLElement => !!el);
@@ -34,7 +29,7 @@ export function Header() {
     );
     targets.forEach((t) => io.observe(t));
     return () => io.disconnect();
-  }, [pathname]);
+  }, [pathname, locale, nav]);
 
   useEffect(() => {
     if (!open) return;
@@ -45,7 +40,8 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const current = pathname === "/" ? active : "proyectos";
+  const isHome = pathname === homePath(locale);
+  const current = isHome ? active : "proyectos";
 
   return (
     <header
@@ -56,21 +52,21 @@ export function Header() {
       <div className="glass !rounded-full">
         <div className="flex items-center justify-between gap-3 px-4 py-2 sm:px-5">
           <Link
-            href="/"
+            href={homePath(locale)}
             className="font-mono text-sm text-fg transition-colors hover:text-accent"
           >
             <span className="text-accent">samuel</span>@udea
             <span className="text-subtle">:~$</span>
           </Link>
 
-          <nav aria-label="Principal" className="hidden md:block">
+          <nav aria-label={ui.nav.aria} className="hidden md:block">
             <ul className="flex items-center gap-1 text-sm">
               {nav.map((item) => {
                 const on = current === item.id;
                 return (
                   <li key={item.id}>
                     <Link
-                      href={`/#${item.id}`}
+                      href={`${homePath(locale)}#${item.id}`}
                       aria-current={on ? "true" : undefined}
                       className={`rounded-full px-3 py-1.5 transition-colors ${
                         on
@@ -87,13 +83,13 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <ThemeToggle />
+            <ThemeToggle labels={ui.theme} />
             <button
               type="button"
               className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-subtle text-muted transition-colors hover:border-accent hover:text-accent md:hidden"
               aria-expanded={open}
               aria-controls="menu-movil"
-              aria-label={open ? "Cerrar menú" : "Abrir menú"}
+              aria-label={open ? ui.nav.closeMenu : ui.nav.openMenu}
               onClick={() => setOpen((v) => !v)}
             >
               {open ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
@@ -106,14 +102,14 @@ export function Header() {
       {open && (
         <nav
           id="menu-movil"
-          aria-label="Principal (móvil)"
+          aria-label={ui.nav.ariaMobile}
           className="glass !rounded-3xl !bg-surface/95 absolute inset-x-0 top-full mt-2 md:hidden"
         >
           <ul className="flex flex-col p-2 text-lg">
             {nav.map((item) => (
               <li key={item.id}>
                 <Link
-                  href={`/#${item.id}`}
+                  href={`${homePath(locale)}#${item.id}`}
                   onClick={() => setOpen(false)}
                   aria-current={current === item.id ? "true" : undefined}
                   className={`block rounded-2xl px-5 py-3.5 transition-colors ${

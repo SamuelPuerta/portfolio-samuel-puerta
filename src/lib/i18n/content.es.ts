@@ -1,48 +1,19 @@
 /*
- * Todo el contenido del sitio vive aquí. Cada afirmación sobre un proyecto se
- * contrastó con el código y el README del repositorio correspondiente.
+ * Contenido en español. Cada afirmación sobre un proyecto se contrastó con el
+ * código y el README del repositorio correspondiente.
  */
 
-export const siteUrl = "https://samuel-puerta.vercel.app";
-
-export const links = {
-  github: "https://github.com/SamuelPuerta",
-  linkedin: "https://www.linkedin.com/in/samuelpuerta-softwaredev/",
-  instagram: "https://www.instagram.com/samuel.puerta",
-  email: "puertasamuel04@gmail.com",
-};
+import type {
+  OtherProject,
+  Project,
+  SkillArea,
+  SiteContent,
+  ExperienceItem,
+} from "./types";
 
 /* ───────────── Proyectos destacados (con página de detalle) ───────────── */
 
-export type Mode = "Individual" | "En equipo";
-
-export type Project = {
-  slug: string;
-  name: string;
-  short: string;
-  tagline: string;
-  kind: string;
-  mode: Mode;
-  modeNote?: string;
-  year: string;
-  status: string;
-  problem: string;
-  solution: string[];
-  contribution: string[];
-  decisions: string[];
-  stack: string[];
-  evidence: string[];
-  improvements: string[];
-  repo: string;
-  demo?: { href: string; label: string };
-  docs?: { href: string; label: string }[];
-  demoNote?: string;
-  screenshots?: { src: string; alt: string; caption: string; width: number; height: number }[];
-  platform?: string;
-  image?: { src: string; alt: string; caption: string; width: number; height: number };
-};
-
-export const projects: Project[] = [
+const projects: Project[] = [
   {
     slug: "rutaudea",
     name: "RutaUdeA",
@@ -50,7 +21,7 @@ export const projects: Project[] = [
     tagline:
       "App Android para prepararse para el examen de admisión de la Universidad de Antioquia: simulacros, práctica, progreso y banco de preguntas que funciona sin conexión.",
     kind: "Académico · Proyecto Integrador 2 (UdeA)",
-    mode: "En equipo",
+    mode: "team",
     modeNote: "Varios autores en el historial; más de dos tercios de los commits son míos (44 de 64)",
     platform: "Android",
     year: "2026",
@@ -128,7 +99,7 @@ export const projects: Project[] = [
     tagline:
       "Juego web diario de palabras colombianas, construido sobre AWS sin servidores y definido con Terraform.",
     kind: "Académico · Proyecto final de Cloud Computing (UdeA)",
-    mode: "Individual",
+    mode: "individual",
     year: "2026",
     status: "Desplegado en AWS · demo en línea",
     problem:
@@ -213,7 +184,7 @@ export const projects: Project[] = [
     tagline:
       "Microservicio de agendamiento de citas médicas con arquitectura hexagonal, autenticación JWT y pipeline de calidad.",
     kind: "Académico · CodeFactory (UdeA)",
-    mode: "En equipo",
+    mode: "team",
     modeNote: "Varios integrantes en el historial del repositorio",
     year: "2025–2026",
     status: "Finalizado como proyecto académico",
@@ -266,7 +237,7 @@ export const projects: Project[] = [
     tagline:
       "Cápsula del tiempo digital serverless: el mensaje se entrega solo si el dueño deja de hacer check-in.",
     kind: "Académico · Laboratorio de Cloud Computing (UdeA)",
-    mode: "Individual",
+    mode: "individual",
     year: "2026",
     status: "Demo desplegada; sin envío real de correos",
     demoNote:
@@ -327,7 +298,7 @@ export const projects: Project[] = [
     tagline:
       "Análisis completo en notebooks sobre detección de fraude con machine learning: seis modelos, controles de desbalance, reducción de dimensión y protocolo temporal.",
     kind: "Académico · Proyecto final de Modelos y Simulación II (UdeA)",
-    mode: "En equipo",
+    mode: "team",
     modeNote: "Equipo de tres; diez de los 34 commits son míos",
     year: "2026",
     status: "Finalizado; informe y video entregados",
@@ -391,7 +362,7 @@ export const projects: Project[] = [
     tagline:
       "Aplicación web que resuelve problemas de programación lineal con Gran M y simplex revisado, y muestra cada iteración con método gráfico y análisis de sensibilidad.",
     kind: "Académico · Proyecto final de Optimización (UdeA)",
-    mode: "En equipo",
+    mode: "team",
     modeNote: "Equipo de tres; 19 de los 43 commits son míos",
     year: "2026",
     status: "Desplegado en Streamlit Cloud",
@@ -447,7 +418,7 @@ export const projects: Project[] = [
     tagline:
       "Un modelo de clasificación servido como microservicio en un contenedor Docker, con validación de entrada y métricas agregadas.",
     kind: "Académico · Laboratorio 4 de Cloud Computing (UdeA)",
-    mode: "Individual",
+    mode: "individual",
     year: "2026",
     status: "Finalizado como laboratorio",
     problem:
@@ -484,7 +455,7 @@ export const projects: Project[] = [
     tagline:
       "DApp de lotería sobre Ethereum (Sepolia): boletos como NFT, pagos en un token propio y sorteo ejecutado por el administrador.",
     kind: "Académico · Proyecto final del curso de Blockchain (UdeA)",
-    mode: "En equipo",
+    mode: "team",
     modeNote: "Dos autores en el historial; la mayoría de los commits son míos",
     year: "2026",
     status: "Funciona en la red de pruebas Sepolia",
@@ -517,84 +488,64 @@ export const projects: Project[] = [
   },
 ];
 
-export function getProject(slug: string) {
-  return projects.find((p) => p.slug === slug);
-}
-
 /* ───────────── Otros proyectos (sin página de detalle) ───────────── */
 
-export type OtherProject = {
-  name: string;
-  line: string;
-  href: string;
-  demo?: boolean;
-  area: string;
-  mode: Mode;
-};
-
-export const otherProjects: OtherProject[] = [
+const otherProjects: OtherProject[] = [
   {
     name: "Buscaminas en AWS",
     line: "Juego de buscaminas publicado como sitio estático en un bucket de Amazon S3. No hay repositorio: el código vive directamente en el bucket.",
     href: "https://buscaminas-samuel-puerta-lab2.s3.us-east-2.amazonaws.com/Buscaminas/index.html",
     demo: true,
     area: "Cloud Computing · Laboratorio 2",
-    mode: "Individual",
+    mode: "individual",
   },
   {
     name: "Modelos de IA para Saber Pro",
     line: "Predicción del rendimiento en las pruebas Saber Pro: limpieza de datos, ingeniería de variables, optimización de hiperparámetros con Optuna y pseudo-etiquetado.",
     href: "https://github.com/SamuelPuerta/ModelosIASaberProColombia",
     area: "Datos y ML",
-    mode: "Individual",
+    mode: "individual",
   },
   {
     name: "Transcription Service",
     line: "Servicio en FastAPI con consumidores de colas de Azure Service Bus y persistencia en MongoDB. Mi parte fue configurar el análisis con SonarCloud y corregir los issues de calidad que reportó.",
     href: "https://github.com/SamuelPuerta/Transcription-service",
     area: "Backend · Calidad",
-    mode: "En equipo",
+    mode: "team",
   },
   {
     name: "Pruebas E2E con Screenplay (Paycore)",
     line: "Suite de automatización con Serenity BDD y Cucumber y el patrón Screenplay sobre una plataforma de pagos. Hay una segunda suite sobre un simulador bancario, hecha con compañeros.",
     href: "https://github.com/SamuelPuerta/PaycoreScreenPlay",
     area: "Calidad y automatización",
-    mode: "Individual",
+    mode: "individual",
   },
   {
     name: "Servidor web concurrente en C",
     line: "Servidor con sockets que compara experimentalmente las políticas de planificación FIFO y SFF sobre latencia y rendimiento.",
     href: "https://github.com/SamuelPuerta/concurrency-webserver",
     area: "Sistemas operativos",
-    mode: "Individual",
+    mode: "individual",
   },
   {
     name: "Mecanismos de sincronización",
     line: "Cola segura entre hilos, productor-consumidor y filósofos comensales, implementados en C y Go.",
     href: "https://github.com/SamuelPuerta/Synchronization-Mechanisms-SO",
     area: "Sistemas operativos",
-    mode: "Individual",
+    mode: "individual",
   },
   {
     name: "Monitor del sistema en Bash",
     line: "Scripts que registran métricas en segundo plano, generan reportes y emiten alertas al superar umbrales.",
     href: "https://github.com/SamuelPuerta/System-Operative-Monitor-Bash",
     area: "Sistemas operativos · Linux",
-    mode: "Individual",
+    mode: "individual",
   },
 ];
 
 /* ───────────── Experiencia ───────────── */
 
-export type ExperienceItem = {
-  role: string;
-  org: string;
-  period: string;
-  detail?: string;
-};
-
-export const experience: ExperienceItem[] = [
+const experience: ExperienceItem[] = [
   {
     role: "Auxiliar de Programación",
     org: "SIU (Sede de Investigación Universitaria) — Universidad de Antioquia",
@@ -608,7 +559,7 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
-export const appliedProject = {
+const appliedProject = {
   title: "Módulo de agendamiento médico y asistente por WhatsApp",
   org: "CENTIR del Sur (IPS)",
   period: "Semestre 2026-1 · seis meses",
@@ -636,7 +587,7 @@ export const appliedProject = {
 
 /* ───────────── Formación ───────────── */
 
-export const education: ExperienceItem[] = [
+const education: ExperienceItem[] = [
   {
     role: "Ingeniería de Sistemas",
     org: "Universidad de Antioquia",
@@ -658,10 +609,7 @@ export const education: ExperienceItem[] = [
 
 /* ───────────── Habilidades por área, con evidencia ───────────── */
 
-export type Skill = { name: string; usedIn: string[]; note?: string };
-export type SkillArea = { area: string; description: string; skills: Skill[] };
-
-export const skillAreas: SkillArea[] = [
+const skillAreas: SkillArea[] = [
   {
     area: "Desarrollo de software",
     description: "Lenguajes con los que he construido proyectos completos.",
@@ -732,3 +680,12 @@ export const skillAreas: SkillArea[] = [
     ],
   },
 ];
+
+export const contentEs: SiteContent = {
+  projects,
+  otherProjects,
+  experience,
+  appliedProject,
+  education,
+  skillAreas,
+};

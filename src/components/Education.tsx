@@ -1,14 +1,27 @@
 import { SectionHeading } from "./SectionHeading";
-import { education } from "@/lib/data";
+import type { SiteContent, UiCopy } from "@/lib/i18n/types";
 
-export function Education() {
+export function Education({
+  content,
+  ui,
+}: {
+  content: SiteContent;
+  ui: UiCopy;
+}) {
+  const { education } = content;
+
   return (
     <section
       id="formacion"
       aria-labelledby="formacion-titulo"
       className="mx-auto max-w-[1400px] px-5 py-24 sm:px-10"
     >
-      <SectionHeading index="05" id="formacion-titulo" path="~/formacion" title="Formación" />
+      <SectionHeading
+        index="05"
+        id="formacion-titulo"
+        path={ui.education.path}
+        title={ui.education.title}
+      />
       <ol className="grid gap-5 lg:grid-cols-3">
         {education.map((item, i) => (
           <li

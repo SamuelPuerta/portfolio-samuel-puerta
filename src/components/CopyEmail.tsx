@@ -2,8 +2,15 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import type { UiCopy } from "@/lib/i18n/types";
 
-export function CopyEmail({ email }: { email: string }) {
+export function CopyEmail({
+  email,
+  labels,
+}: {
+  email: string;
+  labels: Pick<UiCopy["contact"], "copyEmail" | "copied" | "copiedStatus">;
+}) {
   const [done, setDone] = useState(false);
 
   async function copy() {
@@ -27,9 +34,9 @@ export function CopyEmail({ email }: { email: string }) {
       ) : (
         <Copy className="h-4 w-4" aria-hidden="true" />
       )}
-      {done ? "Copiado" : "Copiar correo"}
+      {done ? labels.copied : labels.copyEmail}
       <span className="sr-only" role="status">
-        {done ? "Correo copiado al portapapeles" : ""}
+        {done ? labels.copiedStatus : ""}
       </span>
     </button>
   );
