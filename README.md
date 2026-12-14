@@ -1,35 +1,69 @@
 # Samuel Puerta Patiño — Portafolio
 
-Sitio personal construido con Next.js (App Router), TypeScript y Tailwind CSS 4.
-Se despliega en Vercel.
+Sitio personal bilingüe (español e inglés) construido con Next.js (App Router),
+TypeScript y Tailwind CSS 4. Se despliega en Vercel.
 
 ## Contenido
 
-Todo el contenido (proyectos, experiencia, habilidades, formación) está en
-`src/lib/data.ts`. Cada afirmación sobre un proyecto debe poder comprobarse en su
-repositorio: antes de agregar o cambiar un texto, revisa el código y el README
-del proyecto, y distingue siempre entre experiencia laboral, proyecto aplicado,
-proyecto académico y práctica personal.
+Todo el contenido editorial (proyectos, experiencia, habilidades, formación) vive
+en `src/lib/i18n/`:
 
-Para agregar un proyecto destacado, añade un objeto a `projects`; la página
-`/proyectos/<slug>` se genera sola. Los proyectos menores van en `otherProjects`.
+```
+src/lib/i18n/
+  content.es.ts / content.en.ts   contenido editorial por idioma
+  ui.es.ts / ui.en.ts             textos de interfaz por idioma
+  types.ts                        tipos compartidos (SiteContent, UiCopy, ...)
+  config.ts                       locales, rutas y utilidades de idioma
+  index.ts                        getContent(locale), getUi(locale), getProject(...)
+```
+
+Los dos archivos de contenido implementan el mismo tipo `SiteContent`: si añades
+un campo o un proyecto en español y olvidas la versión inglesa, **el build falla**.
+Cada afirmación sobre un proyecto debe poder comprobarse en su repositorio: antes
+de agregar o cambiar un texto, revisa el código y el README del proyecto, y
+distingue siempre entre experiencia laboral, proyecto aplicado, proyecto académico
+y práctica personal. Las dos versiones deben conservar el mismo significado y el
+mismo tono; no se añaden afirmaciones en una sola de ellas.
+
+Para agregar un proyecto destacado, añade un objeto a `projects` en
+`content.es.ts` **y** en `content.en.ts`. La página `/proyectos/<slug>` y
+`/en/projects/<slug>` se generan solas. Los proyectos menores van en
+`otherProjects`.
+
+## Idiomas
+
+- Español: `/` y `/proyectos/<slug>`.
+- Inglés: `/en` y `/en/projects/<slug>`.
+- El botón compacto `EN`/`ES` de la cabecera cambia de idioma conservando la
+  página y el ancla. Guarda la preferencia en la cookie `locale`.
+- El español es el idioma inicial. Si la cookie indica inglés, al entrar a `/` se
+  redirige a `/en`; una URL explícita siempre manda.
+- `src/proxy.ts` reescribe las URLs españolas a `/es/...` de forma interna y
+  redirige `/es/...` a su URL limpia. No se debe enlazar nunca a `/es`.
+- Cada página declara `lang`, canonical y `hreflang` (es/en). El sitemap incluye
+  las dos versiones y la imagen OG se genera por idioma.
 
 ## Estructura
 
 ```
 src/
   app/
-    layout.tsx            metadatos, script anti-parpadeo del tema, cabecera y pie
-    page.tsx              ensambla las secciones de la portada
-    proyectos/[slug]/     página de detalle de cada proyecto destacado
-    globals.css           tokens de diseño (tema oscuro y claro)
-    opengraph-image.tsx   imagen para compartir en redes
+    [locale]/
+      layout.tsx              metadatos, script anti-parpadeo del tema, cabecera y pie
+      page.tsx                ensambla las secciones de la portada
+      proyectos/[slug]/       detalle de proyecto en español
+      projects/[slug]/        detalle de proyecto en inglés
+      opengraph-image.tsx     imagen para compartir en redes (por idioma)
+    globals.css               tokens de diseño (tema oscuro y claro)
     sitemap.ts, robots.ts
-  components/             Header, Hero, About, Experience, Projects, Skills, ...
-  lib/data.ts             contenido editable
+  components/                 Header, LanguageToggle, Hero, ProjectDetail, ...
+  lib/
+    i18n/                     contenido y textos por idioma
+    site.ts                   URL del sitio y enlaces personales
+  proxy.ts                    rewrites de idioma y preferencia recordada
 public/
   profile.jpeg
-  projects/               imágenes reales de los proyectos (diagramas, capturas)
+  projects/                   imágenes reales de los proyectos (diagramas, capturas)
 ```
 
 ## Temas oscuro y claro
@@ -38,7 +72,7 @@ Los colores son variables CSS definidas en `globals.css` y activadas con
 `data-theme` en `<html>`. El tema oscuro es el predeterminado, también en la
 primera visita (no se consulta la preferencia del sistema operativo). La elección
 manual se guarda en `localStorage` y un script en `<head>` la aplica antes del
-primer pintado para evitar el parpadeo.
+primer pintado para evitar el parpadeo. El idioma no afecta al tema.
 
 ## Efectos visuales
 
@@ -59,7 +93,8 @@ npm run build
 ```
 
 No hay suite de pruebas automatizadas; la validación se hace con `build`, `lint`
-y la revisión manual descrita en el informe de la renovación.
+y una revisión manual de `/`, `/en`, las ocho fichas en ambos idiomas, el cambio
+de idioma y el tema.
 
 ## Despliegue
 

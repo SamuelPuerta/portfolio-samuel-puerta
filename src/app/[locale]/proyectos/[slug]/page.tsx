@@ -40,6 +40,7 @@ export async function generateMetadata({
       url: projectPath("es", project.slug),
       type: "article",
       locale: ui.meta.ogLocale,
+      alternateLocale: ["en_US"],
     },
   };
 }
