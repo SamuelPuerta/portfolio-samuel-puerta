@@ -32,11 +32,21 @@ export function projectAlternates(slug: string) {
 }
 
 /**
+ * El rewrite de español expone /es internamente en usePathname.
+ * Esta función devuelve la ruta visible equivalente.
+ */
+export function stripLocalePrefix(pathname: string): string {
+  if (pathname === "/es") return "/";
+  if (pathname.startsWith("/es/")) return pathname.slice(3);
+  return pathname;
+}
+
+/**
  * Devuelve la ruta equivalente en el otro idioma conservando la página.
  * Ejemplo: /proyectos/x -> /en/projects/x y /en -> /.
  */
 export function toggleLocalePath(pathname: string, target: Locale): string {
-  const clean = pathname.replace(/\/+$/, "") || "/";
+  const clean = stripLocalePrefix(pathname).replace(/\/+$/, "") || "/";
   const isEnglish = clean === "/en" || clean.startsWith("/en/");
   let rest = isEnglish ? clean.slice(3) || "/" : clean;
 

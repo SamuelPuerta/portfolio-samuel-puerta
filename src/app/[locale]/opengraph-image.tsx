@@ -1,10 +1,23 @@
 import { ImageResponse } from "next/og";
+import { isLocale } from "@/lib/i18n";
 
-export const alt = "Samuel Puerta Patiño — Ingeniería de sistemas y desarrollo de software";
+export const alt = "Samuel Puerta Patiño — Portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+const taglines = {
+  es: "Del código a la solución: software Full Stack, datos e inteligencia artificial.",
+  en: "From code to the solution: Full Stack software, data and artificial intelligence.",
+} as const;
+
+export default async function OpenGraphImage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale: raw } = await params;
+  const locale = isLocale(raw) ? raw : "es";
+
   return new ImageResponse(
     (
       <div
@@ -28,7 +41,7 @@ export default function OpenGraphImage() {
             Samuel Puerta Patiño
           </div>
           <div style={{ marginTop: 28, fontSize: 36, color: "#a3acb5", lineHeight: 1.3 }}>
-            Del código a la solución: software Full Stack, datos e inteligencia artificial.
+            {taglines[locale]}
           </div>
         </div>
         <div style={{ fontSize: 26, color: "#8a939c", fontFamily: "monospace" }}>

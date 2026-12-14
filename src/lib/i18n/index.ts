@@ -36,6 +36,7 @@ export {
   projectAlternates,
   projectPath,
   projectsPath,
+  stripLocalePrefix,
   toggleLocalePath,
 } from "./config";
 export type { Locale } from "./config";

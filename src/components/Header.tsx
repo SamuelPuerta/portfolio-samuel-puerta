@@ -4,18 +4,19 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { homePath, type Locale } from "@/lib/i18n";
+import { homePath, stripLocalePrefix, type Locale } from "@/lib/i18n";
 import type { UiCopy } from "@/lib/i18n/types";
+import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header({ locale, ui }: { locale: Locale; ui: UiCopy }) {
   const nav = ui.nav.items;
-  const pathname = usePathname();
+  const pathname = stripLocalePrefix(usePathname());
   const [active, setActive] = useState<string>("");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (pathname !== homePath(locale)) return;
+    if (pathname !== "/") return;
     const targets = nav
       .map((n) => document.getElementById(n.id))
       .filter((el): el is HTMLElement => !!el);
@@ -83,6 +84,7 @@ export function Header({ locale, ui }: { locale: Locale; ui: UiCopy }) {
           </nav>
 
           <div className="flex items-center gap-2">
+            <LanguageToggle locale={locale} labels={ui.locale} />
             <ThemeToggle labels={ui.theme} />
             <button
               type="button"
